@@ -14,7 +14,12 @@ h1{font-size:22px;margin:0 0 4px}.sub{color:#5a6070;font-size:14px;margin-bottom
 <div class="card"><div class="row"><div class="light" id="l_peur"></div><div><div>Humeur des gens</div><div class="lab" id="t_peur">-</div></div></div>
 <div class="row"><div class="light" id="l_frais"></div><div><div>Frais sur le réseau</div><div class="lab" id="t_frais">-</div></div></div>
 <div class="row"><div class="light z"></div><div><div>Ordinateurs qui sécurisent le réseau</div><div class="lab" id="t_hash">-</div></div></div>
-<div class="row"><div class="light z"></div><div><div>Pétrole (dernière clôture)</div><div class="lab" id="t_petrole">-</div></div></div></div>
+<div class="row"><div class="light z" id="l_nasdaq"></div><div><div>Nasdaq (indice actions)</div><div class="lab" id="t_nasdaq">-</div></div></div>
+<div class="row"><div class="light z" id="l_or"></div><div><div>Or</div><div class="lab" id="t_or">-</div></div></div>
+<div class="row"><div class="light z" id="l_dollar"></div><div><div>Dollar américain (DXY)</div><div class="lab" id="t_dollar">-</div></div></div>
+<div class="row"><div class="light z" id="l_fin"></div><div><div>Taux de financement (OKX)</div><div class="lab" id="t_fin">-</div></div></div>
+<div class="row"><div class="light z" id="l_stable"></div><div><div>Stablecoins en circulation</div><div class="lab" id="t_stable">-</div></div></div>
+<div class="row"><div class="light z" id="l_carnet"></div><div><div>Carnet d'ordres Coinbase (acheteurs contre vendeurs)</div><div class="lab" id="t_carnet">-</div></div></div></div>
 <div class="warn">Ce tableau décrit ce qui se passe. Il ne dit pas quoi acheter ni vendre, et ce n'est pas une prévision. Les couleurs sont des repères simples : rouge = bas, jaune = moyen, vert = haut.</div>
 <script>
 function fmt(n){return n==null?'-':Number(n).toLocaleString('fr-CA',{maximumFractionDigits:0});}
@@ -30,7 +35,16 @@ fetch('data/latest.json',{cache:'no-store'}).then(function(r){return r.json();})
   if(fr){document.getElementById('t_frais').textContent=fr.fastestFee+' sat/vB pour une transaction rapide';light('l_frais',fr.fastestFee>=20?'r':(fr.fastestFee>=5?'n':'g'));}
   var h=d.hashrate&&d.hashrate.currentHashrate;
   if(h){document.getElementById('t_hash').textContent=fmt(h/1e18)+' EH/s';}
-  var pe=d.petrole&&d.petrole.chart&&d.petrole.chart.result&&d.petrole.chart.result[0];
-  if(pe){var c=pe.indicators.quote[0].close.filter(function(x){return x!=null;});document.getElementById('t_petrole').textContent=c[c.length-1].toFixed(2)+' $ le baril';}
+  function dernier(o){try{var c=o.chart.result[0].indicators.quote[0].close.filter(function(x){return x!=null;});return c[c.length-1];}catch(e){return null;}}
+  function ligne(id,t,v,txt){document.getElementById(t).textContent=txt;}
+  var na=dernier(d.nasdaq); if(na){document.getElementById('t_nasdaq').textContent=fmt(na)+' points';}
+  var or=dernier(d.or); if(or){document.getElementById('t_or').textContent=fmt(or)+' $ l once';}
+  var du=dernier(d.dollar); if(du){document.getElementById('t_dollar').textContent=du.toFixed(2);}
+  var fi=d.okx_financement&&d.okx_financement.data&&d.okx_financement.data[0];
+  if(fi){document.getElementById('t_fin').textContent=(Number(fi.fundingRate)*100).toFixed(4)+' % toutes les 8 h';}
+  var st=d.stablecoins&&d.stablecoins.peggedAssets;
+  if(st){var tot=0;st.forEach(function(a){tot+=(a.circulating&&a.circulating.peggedUSD)||0;});document.getElementById('t_stable').textContent=fmt(tot/1e9)+' milliards $';}
+  var ca=d.coinbase_carnet;
+  if(ca&&ca.bids&&ca.asks){document.getElementById('t_carnet').textContent=ca.bids.length+' achats contre '+ca.asks.length+' ventes (50 premiers niveaux)';}
 }).catch(function(){document.getElementById('maj').textContent='Pas de données pour le moment.';});
 </script></body></html>
