@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin : données</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f6fa;color:#1b1e26}h1{font-size:22px}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}.s{color:#5a6070;font-size:14px}</style></head>
+<body><h1>Données Bitcoin (dernier relevé)</h1><div class="card"><div class="s" id="heure">Chargement...</div><pre id="donnees" style="white-space:pre-wrap;font-size:13px"></pre></div>
+<script>
+fetch('data/latest.json').then(r=>r.json()).then(j=>{document.getElementById('heure').textContent='Relevé du '+j.heure+' ('+j.erreurs.length+' erreur(s))';document.getElementById('donnees').textContent=JSON.stringify(j.donnees,null,1);}).catch(e=>{document.getElementById('heure').textContent='Pas de données pour le moment';});
+</script></body></html>

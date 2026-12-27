@@ -1,0 +1,626 @@
+{
+ "heure": "2026-12-27T23:00:00+00:00",
+ "donnees": {
+  "coinbase_prix": {
+   "ask": "49147.31",
+   "bid": "49147.3",
+   "volume": "7112.92087137",
+   "trade_id": 1203610345,
+   "price": "49150.33",
+   "size": "0.02368408",
+   "time": "2026-12-27T23:12:59.721227073Z",
+   "rfq_volume": "86.481724"
+  },
+  "kraken": {
+   "result": {
+    "XXBTZUSD": {
+     "a": [
+      "49150.00000",
+      "1",
+      "1.000"
+     ],
+     "b": [
+      "49149.90000",
+      "1",
+      "1.000"
+     ],
+     "c": [
+      "49148.20000",
+      "0.00006000"
+     ],
+     "v": [
+      "3258.18892679",
+      "3329.16077786"
+     ],
+     "p": [
+      "49666.22135",
+      "49657.75879"
+     ],
+     "t": [
+      118973,
+      123105
+     ],
+     "l": [
+      "49054.30000",
+      "49054.30000"
+     ],
+     "h": [
+      "50355.50000",
+      "50355.50000"
+     ],
+     "o": "49298.10000"
+    }
+   },
+   "error": []
+  },
+  "peur_avidite": {
+   "name": "Fear and Greed Index",
+   "data": [
+    {
+     "value": "16",
+     "value_classification": "Extreme Fear",
+     "timestamp": "1798329600",
+     "time_until_update": "2819"
+    }
+   ],
+   "metadata": {
+    "error": null
+   }
+  },
+  "hashrate": {
+   "hashrates": [
+    {
+     "timestamp": 1790553600,
+     "avgHashrate": 954664049387254200000
+    },
+    {
+     "timestamp": 1790640000,
+     "avgHashrate": 1.088286156517752e+21
+    },
+    {
+     "timestamp": 1790726400,
+     "avgHashrate": 1.051046422306202e+21
+    },
+    {
+     "timestamp": 1790812800,
+     "avgHashrate": 928550707847577200000
+    },
+    {
+     "timestamp": 1790899200,
+     "avgHashrate": 910866911867997000000
+    },
+    {
+     "timestamp": 1790985600,
+     "avgHashrate": 935574213795175600000
+    },
+    {
+     "timestamp": 1791072000,
+     "avgHashrate": 868744025761943400000
+    },
+    {
+     "timestamp": 1791158400,
+     "avgHashrate": 946469596056900200000
+    },
+    {
+     "timestamp": 1791244800,
+     "avgHashrate": 1.177190509506562e+21
+    },
+    {
+     "timestamp": 1791331200,
+     "avgHashrate": 1.024561211479552e+21
+    },
+    {
+     "timestamp": 1791417600,
+     "avgHashrate": 1.01893184701897e+21
+    },
+    {
+     "timestamp": 1791504000,
+     "avgHashrate": 916133509134019600000
+    },
+    {
+     "timestamp": 1791590400,
+     "avgHashrate": 960703473326920000000
+    },
+    {
+     "timestamp": 1791676800,
+     "avgHashrate": 1.024763228930608e+21
+    },
+    {
+     "timestamp": 1791763200,
+     "avgHashrate": 1.028594876398192e+21
+    },
+    {
+     "timestamp": 1791849600,
+     "avgHashrate": 999342298838022000000
+    },
+    {
+     "timestamp": 1791936000,
+     "avgHashrate": 1.077154498973155e+21
+    },
+    {
+     "timestamp": 1792022400,
+     "avgHashrate": 1.083956222728454e+21
+    },
+    {
+     "timestamp": 1792108800,
+     "avgHashrate": 997942527447345500000
+    },
+    {
+     "timestamp": 1792195200,
+     "avgHashrate": 1.009513891221812e+21
+    },
+    {
+     "timestamp": 1792281600,
+     "avgHashrate": 943243111922611700000
+    },
+    {
+     "timestamp": 1792368000,
+     "avgHashrate": 1.109164723723967e+21
+    },
+    {
+     "timestamp": 1792454400,
+     "avgHashrate": 1.065922275929717e+21
+    },
+    {
+     "timestamp": 1792540800,
+     "avgHashrate": 1.151836574280216e+21
+    },
+    {
+     "timestamp": 1792627200,
+     "avgHashrate": 1.093159018523595e+21
+    },
+    {
+     "timestamp": 1792713600,
+     "avgHashrate": 867196770427240300000
+    },
+    {
+     "timestamp": 1792800000,
+     "avgHashrate": 1.228440877731275e+21
+    },
+    {
+     "timestamp": 1792886400,
+     "avgHashrate": 1.00699931123892e+21
+    },
+    {
+     "timestamp": 1792972800,
+     "avgHashrate": 1.095302950403567e+21
+    },
+    {
+     "timestamp": 1793059200,
+     "avgHashrate": 1.124381176973027e+21
+    },
+    {
+     "timestamp": 1793145600,
+     "avgHashrate": 1.105322203304151e+21
+    },
+    {
+     "timestamp": 1793232000,
+     "avgHashrate": 1.010896058541474e+21
+    },
+    {
+     "timestamp": 1793318400,
+     "avgHashrate": 964260200280453300000
+    },
+    {
+     "timestamp": 1793404800,
+     "avgHashrate": 1.064675822922194e+21
+    },
+    {
+     "timestamp": 1793491200,
+     "avgHashrate": 1.086907013360998e+21
+    },
+    {
+     "timestamp": 1793577600,
+     "avgHashrate": 1.127922809496689e+21
+    },
+    {
+     "timestamp": 1793664000,
+     "avgHashrate": 910298796634376900000
+    },
+    {
+     "timestamp": 1793750400,
+     "avgHashrate": 1.033722190761908e+21
+    },
+    {
+     "timestamp": 1793836800,
+     "avgHashrate": 1.076619342022353e+21
+    },
+    {
+     "timestamp": 1793923200,
+     "avgHashrate": 955238112349098700000
+    },
+    {
+     "timestamp": 1794009600,
+     "avgHashrate": 1.001009169562849e+21
+    },
+    {
+     "timestamp": 1794096000,
+     "avgHashrate": 989408346668629400000
+    },
+    {
+     "timestamp": 1794182400,
+     "avgHashrate": 826267196366358300000
+    },
+    {
+     "timestamp": 1794268800,
+     "avgHashrate": 824956594219126200000
+    },
+    {
+     "timestamp": 1794355200,
+     "avgHashrate": 984472256655275700000
+    },
+    {
+     "timestamp": 1794441600,
+     "avgHashrate": 982418957655495700000
+    },
+    {
+     "timestamp": 1794528000,
+     "avgHashrate": 900941552978139700000
+    },
+    {
+     "timestamp": 1794614400,
+     "avgHashrate": 810872104980435000000
+    },
+    {
+     "timestamp": 1794700800,
+     "avgHashrate": 925773422368779800000
+    },
+    {
+     "timestamp": 1794787200,
+     "avgHashrate": 1.147471462806631e+21
+    },
+    {
+     "timestamp": 1794873600,
+     "avgHashrate": 1.10230448392204e+21
+    },
+    {
+     "timestamp": 1794960000,
+     "avgHashrate": 1.009829456101236e+21
+    },
+    {
+     "timestamp": 1795046400,
+     "avgHashrate": 1.051070335988507e+21
+    },
+    {
+     "timestamp": 1795132800,
+     "avgHashrate": 1.016313430532484e+21
+    },
+    {
+     "timestamp": 1795219200,
+     "avgHashrate": 976108134531118700000
+    },
+    {
+     "timestamp": 1795305600,
+     "avgHashrate": 1.100847828949546e+21
+    },
+    {
+     "timestamp": 1795392000,
+     "avgHashrate": 1.065679488737551e+21
+    },
+    {
+     "timestamp": 1795478400,
+     "avgHashrate": 1.125857627558675e+21
+    },
+    {
+     "timestamp": 1795564800,
+     "avgHashrate": 949003874714419100000
+    },
+    {
+     "timestamp": 1795651200,
+     "avgHashrate": 1.072741947642342e+21
+    },
+    {
+     "timestamp": 1795737600,
+     "avgHashrate": 908808857072957300000
+    },
+    {
+     "timestamp": 1795824000,
+     "avgHashrate": 970867268866798000000
+    },
+    {
+     "timestamp": 1795910400,
+     "avgHashrate": 950897078907293700000
+    },
+    {
+     "timestamp": 1795996800,
+     "avgHashrate": 943109993810744800000
+    },
+    {
+     "timestamp": 1796083200,
+     "avgHashrate": 903720816120955800000
+    },
+    {
+     "timestamp": 1796169600,
+     "avgHashrate": 1.012636045453716e+21
+    },
+    {
+     "timestamp": 1796256000,
+     "avgHashrate": 1.056328995667913e+21
+    },
+    {
+     "timestamp": 1796342400,
+     "avgHashrate": 970377035345803500000
+    },
+    {
+     "timestamp": 1796428800,
+     "avgHashrate": 938268358005923500000
+    },
+    {
+     "timestamp": 1796515200,
+     "avgHashrate": 998621616212120800000
+    },
+    {
+     "timestamp": 1796601600,
+     "avgHashrate": 1.018836072125377e+21
+    },
+    {
+     "timestamp": 1796688000,
+     "avgHashrate": 925434485033632100000
+    },
+    {
+     "timestamp": 1796774400,
+     "avgHashrate": 994221568576378400000
+    },
+    {
+     "timestamp": 1796860800,
+     "avgHashrate": 937213469725588500000
+    },
+    {
+     "timestamp": 1796947200,
+     "avgHashrate": 986309466082502800000
+    },
+    {
+     "timestamp": 1797033600,
+     "avgHashrate": 828318156621756500000
+    },
+    {
+     "timestamp": 1797120000,
+     "avgHashrate": 1.054590663776743e+21
+    },
+    {
+     "timestamp": 1797206400,
+     "avgHashrate": 1.124858978944562e+21
+    },
+    {
+     "timestamp": 1797292800,
+     "avgHashrate": 980129516645712500000
+    },
+    {
+     "timestamp": 1797379200,
+     "avgHashrate": 910131893652331300000
+    },
+    {
+     "timestamp": 1797465600,
+     "avgHashrate": 952902472539687000000
+    },
+    {
+     "timestamp": 1797552000,
+     "avgHashrate": 848610991262889300000
+    },
+    {
+     "timestamp": 1797638400,
+     "avgHashrate": 788956237051363900000
+    },
+    {
+     "timestamp": 1797724800,
+     "avgHashrate": 893294855432794100000
+    },
+    {
+     "timestamp": 1797811200,
+     "avgHashrate": 907187318015676100000
+    },
+    {
+     "timestamp": 1797897600,
+     "avgHashrate": 790042941052858400000
+    },
+    {
+     "timestamp": 1797984000,
+     "avgHashrate": 890544283228956500000
+    },
+    {
+     "timestamp": 1798070400,
+     "avgHashrate": 785174388578171700000
+    },
+    {
+     "timestamp": 1798156800,
+     "avgHashrate": 833725343261401200000
+    },
+    {
+     "timestamp": 1798243200,
+     "avgHashrate": 853023493674657800000
+    },
+    {
+     "timestamp": 1798329600,
+     "avgHashrate": 952336556918108700000
+    }
+   ],
+   "difficulty": [
+    {
+     "time": 1791011796,
+     "height": 969696,
+     "difficulty": 132716002350731.3,
+     "adjustment": 0.9996910095214844
+    },
+    {
+     "time": 1792154251,
+     "height": 971712,
+     "difficulty": 140577680051919.6,
+     "adjustment": 1.059237003326416
+    },
+    {
+     "time": 1793301298,
+     "height": 973728,
+     "difficulty": 148364561003867.4,
+     "adjustment": 1.0553920269012451
+    },
+    {
+     "time": 1794632570,
+     "height": 975744,
+     "difficulty": 134823837323272.7,
+     "adjustment": 0.9087330102920532
+    },
+    {
+     "time": 1795756640,
+     "height": 977760,
+     "difficulty": 145088938867954.3,
+     "adjustment": 1.0761369466781616
+    },
+    {
+     "time": 1797059800,
+     "height": 979776,
+     "difficulty": 134676186573113.9,
+     "adjustment": 0.9282320141792297
+    },
+    {
+     "time": 1798348127,
+     "height": 981792,
+     "difficulty": 126670117964737.3,
+     "adjustment": 0.9405530095100403
+    }
+   ],
+   "currentHashrate": 874130048899246500000,
+   "currentDifficulty": 126670117964737.3
+  },
+  "coinmetrics": {
+   "data": [
+    {
+     "asset": "btc",
+     "time": "2026-12-26T00:00:00.000000000Z",
+     "CapMVRVCur": "0.996606630779300927",
+     "PriceUSD": "49267.2603144535"
+    }
+   ]
+  },
+  "petrole": {
+   "chart": {
+    "result": [
+     {
+      "meta": {
+       "currency": "USD",
+       "symbol": "CL=F",
+       "exchangeName": "NYM",
+       "isCMEFuture": true,
+       "fullExchangeName": "NY Mercantile",
+       "instrumentType": "FUTURE",
+       "firstTradeDate": 967003200,
+       "regularMarketTime": 1798412579,
+       "hasPrePostMarketData": false,
+       "gmtoffset": -18000,
+       "timezone": "EST",
+       "exchangeTimezoneName": "America/New_York",
+       "regularMarketPrice": 80.72,
+       "regularMarketChangePercent": -0.259,
+       "fulldayPrice": 80.72,
+       "fulldayChange": -0.21,
+       "fulldayChangePercent": -0.259,
+       "fiftyTwoWeekHigh": 119.48,
+       "fiftyTwoWeekLow": 55.76,
+       "regularMarketDayHigh": 80.97,
+       "regularMarketDayLow": 80.67,
+       "regularMarketVolume": 427,
+       "shortName": "Crude Oil Feb 27",
+       "chartPreviousClose": 81.94,
+       "priceHint": 2,
+       "currentTradingPeriod": {
+        "pre": {
+         "timezone": "EST",
+         "end": 1798347600,
+         "start": 1798347600,
+         "gmtoffset": -18000
+        },
+        "regular": {
+         "timezone": "EST",
+         "end": 1798433940,
+         "start": 1798347600,
+         "gmtoffset": -18000
+        },
+        "post": {
+         "timezone": "EST",
+         "end": 1798433940,
+         "start": 1798433940,
+         "gmtoffset": -18000
+        }
+       },
+       "dataGranularity": "1d",
+       "range": "5d",
+       "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+       ]
+      },
+      "timestamp": [
+       1797829200,
+       1797915600,
+       1798002000,
+       1798122600,
+       1798412579
+      ],
+      "indicators": {
+       "quote": [
+        {
+         "open": [
+          81.58000183105469,
+          81.79000091552734,
+          84.37999725341797,
+          81.18000030517578,
+          80.93000030517578
+         ],
+         "high": [
+          82.7300033569336,
+          85.08000183105469,
+          84.48999786376953,
+          81.43000030517578,
+          80.97000122070312
+         ],
+         "low": [
+          81.01000213623047,
+          81.18000030517578,
+          80.62999725341797,
+          80.23999786376953,
+          80.66999816894531
+         ],
+         "close": [
+          81.94000244140625,
+          84.33999633789062,
+          81.29000091552734,
+          80.93000030517578,
+          80.72000122070312
+         ],
+         "volume": [
+          181929,
+          211754,
+          190959,
+          190959,
+          427
+         ]
+        }
+       ],
+       "adjclose": [
+        {
+         "adjclose": [
+          81.94000244140625,
+          84.33999633789062,
+          81.29000091552734,
+          80.93000030517578,
+          80.72000122070312
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "error": null
+   }
+  }
+ },
+ "erreurs": []
+}
