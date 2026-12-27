@@ -7,6 +7,11 @@ SOURCES = {
     "peur_avidite": "https://api.alternative.me/fng/?limit=1",
     "hashrate": "https://mempool.space/api/v1/mining/hashrate/3m",
     "coinmetrics": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD,CapMVRVCur&limit_per_asset=1",
+    "deribit_options": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option",
+    "okx_financement": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USD-SWAP",
+    "stablecoins": "https://stablecoins.llama.fi/stablecoins",
+    "mineurs_revenus": "https://api.blockchain.info/charts/miners-revenue?timespan=2days&format=json",
+    "coinbase_carnet": "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2",
     "petrole": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=5d",
 }
 
