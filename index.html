@@ -1,6 +1,36 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin : données</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f6fa;color:#1b1e26}h1{font-size:22px}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}.s{color:#5a6070;font-size:14px}</style></head>
-<body><h1>Données Bitcoin (dernier relevé)</h1><div class="card"><div class="s" id="heure">Chargement...</div><pre id="donnees" style="white-space:pre-wrap;font-size:13px"></pre></div>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin, en images</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f6fa;color:#1b1e26;font-size:16px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5a6070;font-size:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.big{font-size:24px;font-weight:700}.lab{color:#5a6070;font-size:14px}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eef0f4}.row:first-child{border-top:0}
+.light{width:18px;height:18px;border-radius:50%;flex:0 0 18px}.r{background:#e35d5d}.n{background:#e8c547}.g{background:#3fa66b}.z{background:#c9ccd3}
+.warn{background:#fff4e0;border-radius:12px;padding:12px;font-size:14px}
+</style></head><body>
+<h1>Marché Bitcoin, en images</h1>
+<div class="sub" id="maj">Chargement des données...</div>
+<div class="card"><div class="lab">Prix du Bitcoin (Coinbase)</div><div class="big" id="prix">-</div></div>
+<div class="card"><div class="row"><div class="light" id="l_peur"></div><div><div>Humeur des gens</div><div class="lab" id="t_peur">-</div></div></div>
+<div class="row"><div class="light" id="l_frais"></div><div><div>Frais sur le réseau</div><div class="lab" id="t_frais">-</div></div></div>
+<div class="row"><div class="light z"></div><div><div>Ordinateurs qui sécurisent le réseau</div><div class="lab" id="t_hash">-</div></div></div>
+<div class="row"><div class="light z"></div><div><div>Pétrole (dernière clôture)</div><div class="lab" id="t_petrole">-</div></div></div></div>
+<div class="warn">Ce tableau décrit ce qui se passe. Il ne dit pas quoi acheter ni vendre, et ce n'est pas une prévision. Les couleurs sont des repères simples : rouge = bas, jaune = moyen, vert = haut.</div>
 <script>
-fetch('data/latest.json').then(r=>r.json()).then(j=>{document.getElementById('heure').textContent='Relevé du '+j.heure+' ('+j.erreurs.length+' erreur(s))';document.getElementById('donnees').textContent=JSON.stringify(j.donnees,null,1);}).catch(e=>{document.getElementById('heure').textContent='Pas de données pour le moment';});
+function fmt(n){return n==null?'-':Number(n).toLocaleString('fr-CA',{maximumFractionDigits:0});}
+function light(id,c){document.getElementById(id).className='light '+c;}
+fetch('data/latest.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  var d=j.donnees||{};
+  document.getElementById('maj').textContent='Dernier relevé : '+new Date(j.heure).toLocaleString('fr-CA')+' ('+(j.erreurs||[]).length+' erreur(s))';
+  var p=d.coinbase_prix&&d.coinbase_prix.price;
+  document.getElementById('prix').textContent=p?fmt(p)+' $':'-';
+  var f=d.peur_avidite&&d.peur_avidite.data&&d.peur_avidite.data[0];
+  if(f){var v=Number(f.value);document.getElementById('t_peur').textContent=f.value+' sur 100, '+f.value_classification;light('l_peur',v<=25?'r':(v>=75?'g':'n'));}
+  var fr=d.mempool_frais;
+  if(fr){document.getElementById('t_frais').textContent=fr.fastestFee+' sat/vB pour une transaction rapide';light('l_frais',fr.fastestFee>=20?'r':(fr.fastestFee>=5?'n':'g'));}
+  var h=d.hashrate&&d.hashrate.currentHashrate;
+  if(h){document.getElementById('t_hash').textContent=fmt(h/1e18)+' EH/s';}
+  var pe=d.petrole&&d.petrole.chart&&d.petrole.chart.result&&d.petrole.chart.result[0];
+  if(pe){var c=pe.indicators.quote[0].close.filter(function(x){return x!=null;});document.getElementById('t_petrole').textContent=c[c.length-1].toFixed(2)+' $ le baril';}
+}).catch(function(){document.getElementById('maj').textContent='Pas de données pour le moment.';});
 </script></body></html>
