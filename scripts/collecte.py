@@ -15,6 +15,10 @@ SOURCES = {
     "or": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=5d",
     "dollar": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=5d",
     "nasdaq": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=5d",
+    "mempool_frais": "https://mempool.space/api/v1/fees/recommended",
+    "mempool_ajustement_difficulte": "https://mempool.space/api/v1/difficulty-adjustment",
+    "mempool_file_attente": "https://mempool.space/api/mempool",
+    "mempool_hauteur_bloc": "https://mempool.space/api/blocks/tip/height",
     "petrole": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=5d",
 }
 
