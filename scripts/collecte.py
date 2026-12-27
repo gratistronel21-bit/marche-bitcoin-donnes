@@ -12,6 +12,9 @@ SOURCES = {
     "stablecoins": "https://stablecoins.llama.fi/stablecoins",
     "mineurs_revenus": "https://api.blockchain.info/charts/miners-revenue?timespan=2days&format=json",
     "coinbase_carnet": "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2",
+    "or": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=5d",
+    "dollar": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=5d",
+    "nasdaq": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&range=5d",
     "petrole": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=5d",
 }
 
