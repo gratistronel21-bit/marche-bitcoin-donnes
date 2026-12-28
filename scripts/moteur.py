@@ -160,6 +160,31 @@ def bilan(S, futur, h):
             "debut": str(z.index[0].date()), "fin": str(z.index[-1].date())}
 
 
+def argent(S, p, debut, frais=0.01):
+    """100 $ : dans le marché seulement quand l'avis de la veille est favorable, 1 % de frais par mouvement."""
+    r = p.pct_change()
+    pos = (S.reindex(p.index) > SEUIL).astype(float).shift(1).fillna(0)[debut:]
+    r = r[debut:]
+    suivre = (1 + pos * r - pos.diff().abs().fillna(pos.iloc[0]) * frais).cumprod()
+    garder = (1 + r).cumprod()
+    chute = lambda e: round(100 * float((e / e.cummax()).min() - 1))
+    return {"debut": str(r.index[0].date()), "suivre": round(100 * float(suivre.iloc[-1])), "garder": round(100 * float(garder.iloc[-1])),
+            "chute_suivre": chute(suivre), "chute_garder": chute(garder), "investi": round(100 * float(pos.mean()))}
+
+
+def journal(sortie):
+    """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
+    try:
+        with open("data/journal.json", encoding="utf-8") as f:
+            J = json.load(f)
+    except FileNotFoundError:
+        J = []
+    h = sortie["horizons"]["90"]
+    if not any(x["date"] == sortie["prix_date"] for x in J):
+        J.append({"date": sortie["prix_date"], "prix": sortie["prix"], "score": h["score"], "zone": h["zone"], "chance": h["zones"][h["zone"]]["hausse"]})
+    return J
+
+
 def main():
     D = charger()
     dernier = D.dollar.last_valid_index()
@@ -174,6 +199,7 @@ def main():
         s = S.dropna()
         sortie["horizons"][str(h)] = {"score": round(float(s.iloc[-1]), 2), "zone": zone(s.iloc[-1]), "votes": choix, **bilan(S, futur, h)}
         if h == 90:
+            sortie["argent"] = [argent(S, p, "2016-01-01"), argent(S, p, "2022-01-01")]
             hebdo = pd.DataFrame({"p": p, "s": S}).loc["2016":].dropna().iloc[::-7][::-1]
             sortie["historique"] = [[str(i.date()), round(float(a)), round(float(b), 2)] for i, a, b in hebdo.itertuples()]
     m50, m200 = p.rolling(50).mean().iloc[-1], p.rolling(200).mean().iloc[-1]
@@ -182,6 +208,17 @@ def main():
                         "ecart_200j": round(100 * (float(p.iloc[-1] / m200) - 1), 1)}
     an = p.resample("YE").last().pct_change().dropna()
     sortie["annees"] = [[int(i.year), round(100 * v)] for i, v in an.items()]
+    J = journal(sortie)
+    for x in J:  # note les avis vieux de 90 jours
+        fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
+        if "monte" not in x and fin in p.index:
+            x["prix_90j"] = round(float(p[fin]), 2)
+            x["monte"] = bool(p[fin] > x["prix"])
+    with open("data/journal.json", "w", encoding="utf-8") as f:
+        json.dump(J, f, ensure_ascii=False, indent=0)
+    notes = [x for x in J if "monte" in x]
+    sortie["journal"] = {"avis": len(J), "depuis": J[0]["date"], "notes": len(notes),
+                         "bilan": {z: [sum(x["monte"] for x in notes if x["zone"] == z), sum(x["zone"] == z for x in notes)] for z in ("plus", "neutre", "moins")}}
     with open("data/moteur.json", "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
     print(json.dumps({k: v for k, v in sortie.items() if k != "historique"}, ensure_ascii=False, indent=1))

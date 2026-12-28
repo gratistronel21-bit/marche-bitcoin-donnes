@@ -22,6 +22,8 @@ table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;
 <section class="card"><h2>Les 3 forces qui comptent le plus</h2><div class="trois" id="forces"></div><div id="autres" style="margin-top:12px"></div></section>
 <section class="card"><h2>La tendance du moment</h2><div id="regime" style="margin-top:8px"></div></section>
 <section class="card"><h2>Quand le moteur parlait, qu'est-ce qui arrivait ?</h2><div class="lab">Part des fois où le prix était plus haut 90 jours après. Le trait vertical est l’habitude.</div><div id="bilan"></div><div class="lab" id="preuve" style="margin-top:12px"></div></section>
+<section class="card"><h2>Si 100 $ avaient suivi le moteur</h2><div class="lab">Dans le marché seulement quand l’avis est favorable, 1 % de frais à chaque mouvement.</div><table id="argent"></table><div class="lab" id="arg" style="margin-top:8px"></div></section>
+<section class="card"><h2>Son carnet de notes</h2><div class="lab" id="carnet"></div></section>
 <section class="card"><h2>Une année sur quatre</h2><div class="lab">Gain ou perte de chaque année, rangé par cycle de 4 ans.</div><table id="annees"></table><div class="lab" id="cycle" style="margin-top:8px"></div></section>
 <section class="card"><h2>Le prix et l'avis du moteur depuis 2016</h2><div id="histo"></div><div id="bulle" class="lab">Touche le graphique pour voir une date.</div><div class="leg"><span style="--c:var(--pour)">Favorable</span><span style="--c:var(--neutre)">Neutre</span><span style="--c:var(--contre)">Contraire</span></div></section>
 </div>
@@ -52,6 +54,10 @@ function dessiner(m){
  var rg=m.regime,rc={haussier:'plus',baissier:'moins',transition:'neutre'}[rg.etat];el('span',$('regime'),{haussier:'▲ Marché haussier',baissier:'▼ Marché baissier',transition:'● En transition'}[rg.etat],'puce '+rc);el('div',$('regime'),'Le prix est '+nb(Math.abs(rg.ecart_200j))+' % '+(rg.ecart_200j<0?'sous':'au-dessus de')+' sa moyenne de 200 jours.','lab').style.marginTop='8px';
  [['plus','Favorable'],['neutre','Neutre'],['moins','Contraire']].forEach(function(k){var q=h.zones[k[0]],r=el('div',$('bilan'),null,'bar');el('span',r,k[1]);var p=el('div',r,null,'piste'),i=el('i',p),u=el('u',p);i.style.width=q.hausse+'%';i.style.background=COUL[k[0]];u.style.left=h.base+'%';el('b',r,q.hausse+' %')});
  $('preuve').textContent='Testé de 2016 à 2026 sans jamais voir le futur. L\'avis favorable repose sur environ '+h.zones.plus.periodes+' périodes de 90 jours distinctes, l\'avis contraire sur seulement '+h.zones.moins.periodes+'.';
+ var G=$('argent'),q=el('tr',G);['','Suivre le moteur','Garder tout le temps'].forEach(function(x){el('th',q,x)});
+ m.argent.forEach(function(x){q=el('tr',G);el('th',q,'Depuis '+x.debut.slice(0,4));[[x.suivre,x.chute_suivre],[x.garder,x.chute_garder]].forEach(function(v){var c=el('td',q,nb(v[0])+' $',v[0]>=100?'p':'m');el('small',c,'pire chute '+nb(v[1])+' %')})});
+ $('arg').textContent='Depuis 2016, le moteur était dans le marché '+m.argent[0].investi+' % du temps.';
+ var J=m.journal,jb=J.bilan;$('carnet').textContent=J.notes?('Avis notés : '+J.notes+'. Favorables suivis d\'une hausse : '+jb.plus[0]+' sur '+jb.plus[1]+'. Contraires suivis d\'une hausse : '+jb.moins[0]+' sur '+jb.moins[1]+'.'):('Chaque jour, l\'avis est écrit d\'avance, et la trace reste publique. '+J.avis+' avis en attente. Première note le '+new Date(+new Date(J.depuis+'T12:00')+90*864e5).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})+'.');
  var t=$('annees'),tr=el('tr',t);['Halving','1 an après','2 ans après','3 ans après'].forEach(function(x){el('th',tr,x)});
  var A={};m.annees.forEach(function(x){A[x[0]]=x[1]});var fin=m.annees[m.annees.length-1][0];
  for(var y=2012;y<=fin;y+=4){tr=el('tr',t);for(var k=0;k<4;k++){var v=A[y+k];if(v==null){el('td',tr,'');continue}var td=el('td',tr,(v>0?'+':'−')+nb(Math.abs(v))+' %',v>0?'p':'m');el('small',td,y+k)}}
@@ -80,6 +86,7 @@ function releve(j){var d=j.donnees||{},R=$('releve');function L(n,v){if(v==null)
  var x=d.deribit_options;if(x&&x.encours_calls)L('Options : paris à la hausse / à la baisse',nb(x.encours_calls)+' / '+nb(x.encours_puts)+' BTC');
  if(d.stablecoins&&d.stablecoins.total_usd)L('Stablecoins en circulation',nb(d.stablecoins.total_usd/1e9)+' milliards $');
  var a=der(d.dollar);if(a)L('Dollar américain (DXY)',nb(a,2));a=der(d.nasdaq);if(a)L('Nasdaq',nb(a)+' points');a=der(d.or);if(a)L('Or',nb(a)+' $ l\'once');
+ var bv=d.blocs_volume;if(bv&&bv.length)L('Bitcoins déplacés (environ '+nb((bv[0].heure-bv[bv.length-1].heure)/3600,1)+' h)',nb(bv.slice(0,-1).reduce(function(a,b){return a+b.btc_deplaces},0))+' BTC');
  if(d.mempool_frais)L('Frais du réseau',d.mempool_frais.fastestFee+' sat/vB');if(d.hashrate)L('Puissance du réseau',nb(d.hashrate.currentHashrate/1e18)+' EH/s')}
 function charge(u,f,ko){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(f).catch(function(e){console.error(e);ko()})}
 charge('data/moteur.json',dessiner,function(){$('maj').textContent='Le calcul du moteur n\'est pas disponible.'});

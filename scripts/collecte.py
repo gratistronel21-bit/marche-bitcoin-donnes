@@ -19,6 +19,7 @@ SOURCES = {
     "mempool_ajustement_difficulte": "https://mempool.space/api/v1/difficulty-adjustment",
     "mempool_file_attente": "https://mempool.space/api/mempool",
     "mempool_hauteur_bloc": "https://mempool.space/api/blocks/tip/height",
+    "blocs_volume": "https://mempool.space/api/v1/blocks",
     "petrole": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=5d",
 }
 
@@ -45,6 +46,9 @@ def alleger(nom, d):
         return {"total_usd": round(total), "USDT": round(usd.get("USDT", 0)), "USDC": round(usd.get("USDC", 0))}
     if nom == "hashrate" and "currentHashrate" in d:
         return {"currentHashrate": d["currentHashrate"], "currentDifficulty": d.get("currentDifficulty")}
+    if nom == "blocs_volume" and isinstance(d, list):
+        # montants totaux déplacés par bloc, aucune adresse
+        return [{"hauteur": b["height"], "heure": b["timestamp"], "btc_deplaces": round(b["extras"]["totalOutputAmt"] / 1e8, 1)} for b in d]
     return d
 
 def main():
