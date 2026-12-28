@@ -172,6 +172,47 @@ def argent(S, p, debut, frais=0.01):
             "chute_suivre": chute(suivre), "chute_garder": chute(garder), "investi": round(100 * float(pos.mean()))}
 
 
+def zones_cycle(D, p):
+    """Score de 0 (creux) à 100 (sommet) : moyenne de 5 mesures, chacune classée contre ses 4 dernières années."""
+    X = pd.DataFrame({
+        "Prix contre coût moyen des détenteurs": np.log(D.CapMVRVCur.ffill(limit=3)),
+        "Prix contre sa moyenne de 200 semaines": np.log(p / p.rolling(1400, min_periods=700).mean()),
+        "Revenu des mineurs": np.log(D.IssTotUSD.ffill(limit=3) / D.IssTotUSD.rolling(365, min_periods=360).mean()),
+        "Recul depuis le record": np.log(p / p.cummax()),
+        "Prix contre sa moyenne d'un an": np.log(p / p.rolling(365).mean())}).shift(1)
+    P = pd.DataFrame({c: X[c].rolling(1461, min_periods=700).rank(pct=True) * 100 for c in X})
+    Z = P.mean(axis=1, skipna=False).dropna()
+    bas, haut = 15, 85
+    etat = "creux" if Z.iloc[-1] < bas else "sommet" if Z.iloc[-1] > haut else "milieu"
+    suites = {}
+    for h in (7, 30, 90, 365):
+        f = (p.shift(-h) / p - 1).reindex(Z.index)
+        t = pd.DataFrame({"z": Z, "f": f}).dropna()
+        ligne = {"base": round(100 * float((t.f > 0).mean()))}
+        for nom, m in (("creux", t.z < bas), ("milieu", (t.z >= bas) & (t.z <= haut)), ("sommet", t.z > haut)):
+            ligne[nom] = [round(100 * float((t.f[m] > 0).mean())), round(100 * float(t.f[m].median()))]
+        suites[str(h)] = ligne
+
+    def entrees(masque, pire):
+        """Regroupe les passages séparés de moins de 180 jours ; mesure ce qui a suivi l'entrée."""
+        out, jours = [], Z.index[masque]
+        debut = prec = None
+        for j in jours:
+            if debut is None or (j - prec).days > 180:
+                debut = j
+                suite = p[j:j + pd.Timedelta(days=365)]
+                ext = suite.min() if pire == "min" else suite.max()
+                an = p.get(j + pd.Timedelta(days=365))
+                out.append({"date": str(j.date()), "prix": round(float(p[j])), "extreme": round(100 * (float(ext / p[j]) - 1)),
+                            "jours": int((suite.idxmin() if pire == "min" else suite.idxmax()).toordinal() - j.toordinal()),
+                            "un_an": None if an is None else round(100 * (float(an / p[j]) - 1))})
+            prec = j
+        return out
+    return {"score": round(float(Z.iloc[-1])), "etat": etat, "date": str(Z.index[-1].date()),
+            "mesures": [[c, round(float(P[c].dropna().iloc[-1]))] for c in P], "suites": suites,
+            "creux": entrees(Z < bas, "min"), "sommets": entrees(Z > haut, "max")}
+
+
 def journal(sortie):
     """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
     try:
@@ -180,8 +221,10 @@ def journal(sortie):
     except FileNotFoundError:
         J = []
     h = sortie["horizons"]["90"]
+    J = [x for x in J if "cycle" in x or x["date"] != sortie["prix_date"]]
     if not any(x["date"] == sortie["prix_date"] for x in J):
-        J.append({"date": sortie["prix_date"], "prix": sortie["prix"], "score": h["score"], "zone": h["zone"], "chance": h["zones"][h["zone"]]["hausse"]})
+        J.append({"date": sortie["prix_date"], "prix": sortie["prix"], "score": h["score"], "zone": h["zone"], "chance": h["zones"][h["zone"]]["hausse"],
+                  "cycle": sortie["cycle"]["score"], "etat_cycle": sortie["cycle"]["etat"]})
     return J
 
 
@@ -208,6 +251,7 @@ def main():
                         "ecart_200j": round(100 * (float(p.iloc[-1] / m200) - 1), 1)}
     an = p.resample("YE").last().pct_change().dropna()
     sortie["annees"] = [[int(i.year), round(100 * v)] for i, v in an.items()]
+    sortie["cycle"] = zones_cycle(D, p)
     J = journal(sortie)
     for x in J:  # note les avis vieux de 90 jours
         fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
@@ -221,7 +265,7 @@ def main():
                          "bilan": {z: [sum(x["monte"] for x in notes if x["zone"] == z), sum(x["zone"] == z for x in notes)] for z in ("plus", "neutre", "moins")}}
     with open("data/moteur.json", "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
-    print(json.dumps({k: v for k, v in sortie.items() if k != "historique"}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "cycle", "journal")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

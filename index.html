@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin : la direction</title>
 <style>
-:root{color-scheme:light;--fond:#f3f4f6;--carte:#fff;--encre:#191919;--gris:#5f6368;--trait:#e3e5e9;--neutre:#c3c7ce;--contre:#dc3c3d;--pour:#0a8f1d;--contre-f:#fbe3e3;--pour-f:#dcf2df;--ligne:#191919}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#101113;--carte:#191919;--encre:#efefef;--gris:#a5a8ad;--trait:#303236;--neutre:#63676e;--contre:#eb6263;--pour:#0aac23;--contre-f:#43201f;--pour-f:#153a1b;--ligne:#efefef}}
+:root{color-scheme:light;--fond:#f3f4f6;--carte:#fff;--encre:#191919;--gris:#5f6368;--trait:#e3e5e9;--neutre:#c3c7ce;--contre:#dc3c3d;--pour:#0a8f1d;--contre-f:#fbe3e3;--pour-f:#dcf2df;--ligne:#191919;--bas:#257de0;--haut:#f47230;--bas-f:#dbe9fb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#101113;--carte:#191919;--encre:#efefef;--gris:#a5a8ad;--trait:#303236;--neutre:#63676e;--contre:#eb6263;--pour:#0aac23;--contre-f:#43201f;--pour-f:#153a1b;--ligne:#efefef;--bas:#338ced;--haut:#e76624;--bas-f:#15304f}}
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:var(--fond);color:var(--encre);font-size:17px;line-height:1.4}
 main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{font-size:19px;margin:0 0 4px}
 .sub,.lab{color:var(--gris);font-size:15px}.card{background:var(--carte);border-radius:16px;padding:18px;margin-top:14px}
@@ -11,13 +11,16 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--encre);font-family:
 .centre{text-align:center}.gros{font-size:56px;font-weight:750;line-height:1;margin-top:-6px}
 .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}.trois b{display:block;font-size:15px;line-height:1.25;min-height:2.5em}
 .bar{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin-top:12px}.piste{position:relative;height:20px;background:var(--trait);border-radius:4px}.piste i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}.piste u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--encre)}.bar b{font-variant-numeric:tabular-nums;text-align:right}
-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin-top:8px}th{font-size:13px;font-weight:500;color:var(--gris);vertical-align:bottom}td{white-space:nowrap;border-radius:8px;text-align:center;padding:9px 1px;font-variant-numeric:tabular-nums;font-weight:650;font-size:clamp(13px,3.6vw,16px)}td small{display:block;font-weight:400;color:var(--gris);font-size:13px}td.p{background:var(--pour-f)}td.m{background:var(--contre-f)}
-.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--gris);margin-top:8px}.leg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c)}
+table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin-top:8px}th{font-size:13px;font-weight:500;color:var(--gris);vertical-align:bottom}tr>th:first-child:not(:only-child){vertical-align:middle}td{white-space:nowrap;border-radius:8px;text-align:center;padding:9px 1px;font-variant-numeric:tabular-nums;font-weight:650;font-size:clamp(13px,3.6vw,16px)}td small{display:block;font-weight:400;color:var(--gris);font-size:13px}td.p{background:var(--pour-f)}td.m{background:var(--contre-f)}
+.puce.creux{background:var(--bas-f)}td.n,td.c{background:var(--fond)}td.c{background:var(--bas-f)}td.t{font-weight:400;font-size:clamp(12px,3.4vw,15px)}.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--gris);margin-top:8px}.leg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--trait)}.row span:last-child{text-align:right;color:var(--gris)}
 #bulle{min-height:1.4em;font-size:15px}details summary{cursor:pointer;font-weight:650;padding:6px 0}
 </style></head><body><main>
 <div class="tete"><div><h1>Marché Bitcoin</h1><div class="sub" id="maj">Chargement…</div></div><div class="prix" id="prix">–</div></div>
 <div id="moteur" hidden>
+<section class="card centre"><h2>Creux ou sommet ?</h2><div id="cz"></div><div id="czp" style="margin-top:4px"></div><div class="lab" id="czm" style="margin-top:8px"></div></section>
+<section class="card"><h2>Les creux d’avant</h2><div class="lab">Chaque fois que l’aiguille est entrée dans la zone de creux.</div><table id="crx"></table><div class="lab" id="crt" style="margin-top:8px"></div></section>
+<section class="card"><h2>Dans un creux, après combien de temps ça remonte ?</h2><div class="lab">Part des jours où le prix était plus haut ensuite. Ces jours viennent de seulement 4 creux.</div><table id="sui"></table><div class="lab" id="som" style="margin-top:8px"></div></section>
 <section class="card centre"><h2>Vers où ça penche, sur 90 jours</h2><div id="cadran"></div><div class="gros" id="pct"></div><div id="phrase" style="margin-top:8px"></div><div class="lab" id="marge" style="margin-top:6px"></div></section>
 <section class="card"><h2>Les 3 forces qui comptent le plus</h2><div class="trois" id="forces"></div><div id="autres" style="margin-top:12px"></div></section>
 <section class="card"><h2>La tendance du moment</h2><div id="regime" style="margin-top:8px"></div></section>
@@ -54,6 +57,7 @@ function dessiner(m){
  var rg=m.regime,rc={haussier:'plus',baissier:'moins',transition:'neutre'}[rg.etat];el('span',$('regime'),{haussier:'▲ Marché haussier',baissier:'▼ Marché baissier',transition:'● En transition'}[rg.etat],'puce '+rc);el('div',$('regime'),'Le prix est '+nb(Math.abs(rg.ecart_200j))+' % '+(rg.ecart_200j<0?'sous':'au-dessus de')+' sa moyenne de 200 jours.','lab').style.marginTop='8px';
  [['plus','Favorable'],['neutre','Neutre'],['moins','Contraire']].forEach(function(k){var q=h.zones[k[0]],r=el('div',$('bilan'),null,'bar');el('span',r,k[1]);var p=el('div',r,null,'piste'),i=el('i',p),u=el('u',p);i.style.width=q.hausse+'%';i.style.background=COUL[k[0]];u.style.left=h.base+'%';el('b',r,q.hausse+' %')});
  $('preuve').textContent='Testé de 2016 à 2026 sans jamais voir le futur. L\'avis favorable repose sur environ '+h.zones.plus.periodes+' périodes de 90 jours distinctes, l\'avis contraire sur seulement '+h.zones.moins.periodes+'.';
+ cycle(m.cycle);
  var G=$('argent'),q=el('tr',G);['','Suivre le moteur','Garder tout le temps'].forEach(function(x){el('th',q,x)});
  m.argent.forEach(function(x){q=el('tr',G);el('th',q,'Depuis '+x.debut.slice(0,4));[[x.suivre,x.chute_suivre],[x.garder,x.chute_garder]].forEach(function(v){var c=el('td',q,nb(v[0])+' $',v[0]>=100?'p':'m');el('small',c,'pire chute '+nb(v[1])+' %')})});
  $('arg').textContent='Depuis 2016, le moteur était dans le marché '+m.argent[0].investi+' % du temps.';
@@ -64,8 +68,22 @@ function dessiner(m){
  var rouges=[],y2;for(y2=2014;y2<=fin;y2+=4)rouges.push(y2);$('cycle').textContent='« 2 ans après » a baissé à chaque fois : '+rouges.join(', ')+'. C\'est frappant, mais ça ne fait que '+rouges.length+' cycles.';
  if(rouges.some(function(y){return A[y]>0}))$('cycle').textContent='';
  histo(m.historique);
- $('limites').textContent='Le moteur a '+29+' indicateurs gratuits en banque. Deux fois par année, il garde les 5 qui ont été les plus constants dans le passé, et chacun vote. Les cas passés se chevauchent, donc la marge d\'erreur est large. Le moteur s\'est trompé en 2018 et en 2023. Il donne une direction probable, pas un prix, et ne dit pas quoi acheter ni vendre.';
+ $('limites').textContent='Le moteur a '+29+' indicateurs gratuits en banque. Deux fois par année, il garde les 5 qui ont été les plus constants dans le passé, et chacun vote. La zone de creux ou de sommet est un calcul séparé. Les cas passés se chevauchent, donc la marge d\'erreur est large. Le moteur s\'est trompé en 2018 et en 2023. Il donne une direction probable, pas un prix, et ne dit pas quoi acheter ni vendre.';
 }
+function sg(v){return(v>0?'+':v<0?'−':'')+nb(Math.abs(v))+' %'}
+function cycle(c){var s=sv('svg',$('cz'),{viewBox:'0 0 360 205',role:'img','aria-label':'Score '+c.score+' sur 100, où 0 est un creux et 100 un sommet'});
+ arc(s,180,178,132,0,.145,24,'var(--bas)');arc(s,180,178,132,.155,.845,24,'var(--neutre)');arc(s,180,178,132,.855,1,24,'var(--haut)');aiguille(s,180,178,100,c.score/100,6);
+ sv('text',s,{x:48,y:200,'font-size':15,'text-anchor':'middle'},'Creux');sv('text',s,{x:312,y:200,'font-size':15,'text-anchor':'middle'},'Sommet');
+ el('span',$('czp'),{creux:'Zone de creux',milieu:'Entre les deux',sommet:'Zone de sommet'}[c.etat]+' : '+c.score+' sur 100','puce '+(c.etat==='creux'?'creux':'neutre'));
+ $('czm').textContent='Moyenne de '+c.mesures.length+' mesures, classées contre leurs 4 dernières années.';
+ var t=$('crx'),r=el('tr',t);['Entrée','Prix','Baisse de plus','Un an après'].forEach(function(x){el('th',r,x)});
+ c.creux.forEach(function(x){r=el('tr',t);el('td',r,new Date(x.date+'T12:00').toLocaleDateString('fr-CA',{month:'short',year:'numeric'}),'n t');el('td',r,nb(x.prix)+' $','n t');var d=el('td',r,sg(x.extreme),'n');el('small',d,x.jours+' jours');el('td',r,x.un_an==null?'?':sg(x.un_an),x.un_an==null?'n':x.un_an>0?'p':'m')});
+ var fini=c.creux.filter(function(x){return x.un_an!=null}),ex=fini.map(function(x){return Math.abs(x.extreme)});
+ $('crt').textContent='La zone arrive avant le vrai creux : le prix a encore perdu de '+Math.min.apply(0,ex)+' à '+Math.max.apply(0,ex)+' % après l\'entrée. Ça fait '+fini.length+' cas complets.';
+ t=$('sui');r=el('tr',t);['','Zone de creux','Habitude'].forEach(function(x){el('th',r,x)});
+ [['7','Une semaine'],['30','Un mois'],['90','Trois mois'],['365','Un an']].forEach(function(k){var v=c.suites[k[0]];r=el('tr',t);el('th',r,k[1]);el('td',r,v.creux[0]+' %',Math.abs(v.creux[0]-v.base)>=10?'c':'n');el('td',r,v.base+' %','n')});
+ var so=c.sommets.filter(function(x){return x.un_an!=null}).map(function(x){return x.extreme});
+ $('som').textContent='Pour les sommets, c\'est moins bon : la zone sonne trop tôt. Le prix est encore monté de '+nb(Math.min.apply(0,so))+' à '+nb(Math.max.apply(0,so))+' % après.'}
 function h30(m){var h=m.horizons['30'],z=h.zones[h.zone];return z.hausse+' % contre '+h.base+' % d\'habitude'}
 function zn(s){return s>.2?'plus':s<-.2?'moins':'neutre'}
 function histo(H){var W=innerWidth<600?380:720,Ht=innerWidth<600?250:330,g=8,d=8,b=28,t=10,s=sv('svg',$('histo'),{viewBox:'0 0 '+W+' '+Ht,role:'img','aria-label':'Prix du Bitcoin depuis 2016, coloré selon l\'avis du moteur'});

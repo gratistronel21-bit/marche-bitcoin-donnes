@@ -4,6 +4,8 @@
 "prix": 49161.37,
 "score": -0.37,
 "zone": "moins",
-"chance": 47
+"chance": 47,
+"cycle": 6,
+"etat_cycle": "creux"
 }
 ]
