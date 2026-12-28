@@ -1,50 +1,87 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin, en images</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marché Bitcoin : la direction</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f6fa;color:#1b1e26;font-size:16px}
-h1{font-size:22px;margin:0 0 4px}.sub{color:#5a6070;font-size:14px;margin-bottom:14px}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.big{font-size:24px;font-weight:700}.lab{color:#5a6070;font-size:14px}
-.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eef0f4}.row:first-child{border-top:0}
-.light{width:18px;height:18px;border-radius:50%;flex:0 0 18px}.r{background:#e35d5d}.n{background:#e8c547}.g{background:#3fa66b}.z{background:#c9ccd3}
-.warn{background:#fff4e0;border-radius:12px;padding:12px;font-size:14px}
-</style></head><body>
-<h1>Marché Bitcoin, en images</h1>
-<div class="sub" id="maj">Chargement des données...</div>
-<div class="card"><div class="lab">Prix du Bitcoin (Coinbase)</div><div class="big" id="prix">-</div></div>
-<div class="card"><div class="row"><div class="light" id="l_peur"></div><div><div>Humeur des gens</div><div class="lab" id="t_peur">-</div></div></div>
-<div class="row"><div class="light" id="l_frais"></div><div><div>Frais sur le réseau</div><div class="lab" id="t_frais">-</div></div></div>
-<div class="row"><div class="light z"></div><div><div>Ordinateurs qui sécurisent le réseau</div><div class="lab" id="t_hash">-</div></div></div>
-<div class="row"><div class="light z" id="l_nasdaq"></div><div><div>Nasdaq (indice actions)</div><div class="lab" id="t_nasdaq">-</div></div></div>
-<div class="row"><div class="light z" id="l_or"></div><div><div>Or</div><div class="lab" id="t_or">-</div></div></div>
-<div class="row"><div class="light z" id="l_dollar"></div><div><div>Dollar américain (DXY)</div><div class="lab" id="t_dollar">-</div></div></div>
-<div class="row"><div class="light z" id="l_fin"></div><div><div>Taux de financement (OKX)</div><div class="lab" id="t_fin">-</div></div></div>
-<div class="row"><div class="light z" id="l_stable"></div><div><div>Stablecoins en circulation</div><div class="lab" id="t_stable">-</div></div></div>
-<div class="row"><div class="light z" id="l_carnet"></div><div><div>Carnet d'ordres Coinbase (acheteurs contre vendeurs)</div><div class="lab" id="t_carnet">-</div></div></div></div>
-<div class="warn">Ce tableau décrit ce qui se passe. Il ne dit pas quoi acheter ni vendre, et ce n'est pas une prévision. Les couleurs sont des repères simples : rouge = bas, jaune = moyen, vert = haut.</div>
-<script>
-function fmt(n){return n==null?'-':Number(n).toLocaleString('fr-CA',{maximumFractionDigits:0});}
-function light(id,c){document.getElementById(id).className='light '+c;}
-fetch('data/latest.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  var d=j.donnees||{};
-  document.getElementById('maj').textContent='Dernier relevé : '+new Date(j.heure).toLocaleString('fr-CA')+' ('+(j.erreurs||[]).length+' erreur(s))';
-  var p=d.coinbase_prix&&d.coinbase_prix.price;
-  document.getElementById('prix').textContent=p?fmt(p)+' $':'-';
-  var f=d.peur_avidite&&d.peur_avidite.data&&d.peur_avidite.data[0];
-  if(f){var v=Number(f.value);document.getElementById('t_peur').textContent=f.value+' sur 100, '+f.value_classification;light('l_peur',v<=25?'r':(v>=75?'g':'n'));}
-  var fr=d.mempool_frais;
-  if(fr){document.getElementById('t_frais').textContent=fr.fastestFee+' sat/vB pour une transaction rapide';light('l_frais',fr.fastestFee>=20?'r':(fr.fastestFee>=5?'n':'g'));}
-  var h=d.hashrate&&d.hashrate.currentHashrate;
-  if(h){document.getElementById('t_hash').textContent=fmt(h/1e18)+' EH/s';}
-  function dernier(o){try{var c=o.chart.result[0].indicators.quote[0].close.filter(function(x){return x!=null;});return c[c.length-1];}catch(e){return null;}}
-  function ligne(id,t,v,txt){document.getElementById(t).textContent=txt;}
-  var na=dernier(d.nasdaq); if(na){document.getElementById('t_nasdaq').textContent=fmt(na)+' points';}
-  var or=dernier(d.or); if(or){document.getElementById('t_or').textContent=fmt(or)+' $ l once';}
-  var du=dernier(d.dollar); if(du){document.getElementById('t_dollar').textContent=du.toFixed(2);}
-  var fi=d.okx_financement&&d.okx_financement.data&&d.okx_financement.data[0];
-  if(fi){document.getElementById('t_fin').textContent=(Number(fi.fundingRate)*100).toFixed(4)+' % toutes les 8 h';}
-  var st=d.stablecoins&&d.stablecoins.peggedAssets;
-  if(st){var tot=0;st.forEach(function(a){tot+=(a.circulating&&a.circulating.peggedUSD)||0;});document.getElementById('t_stable').textContent=fmt(tot/1e9)+' milliards $';}
-  var ca=d.coinbase_carnet;
-  if(ca&&ca.bids&&ca.asks){document.getElementById('t_carnet').textContent=ca.bids.length+' achats contre '+ca.asks.length+' ventes (50 premiers niveaux)';}
-}).catch(function(){document.getElementById('maj').textContent='Pas de données pour le moment.';});
+:root{color-scheme:light;--fond:#f3f4f6;--carte:#fff;--encre:#191919;--gris:#5f6368;--trait:#e3e5e9;--neutre:#c3c7ce;--contre:#dc3c3d;--pour:#0a8f1d;--contre-f:#fbe3e3;--pour-f:#dcf2df;--ligne:#191919}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#101113;--carte:#191919;--encre:#efefef;--gris:#a5a8ad;--trait:#303236;--neutre:#63676e;--contre:#eb6263;--pour:#0aac23;--contre-f:#43201f;--pour-f:#153a1b;--ligne:#efefef}}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:var(--fond);color:var(--encre);font-size:17px;line-height:1.4}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{font-size:19px;margin:0 0 4px}
+.sub,.lab{color:var(--gris);font-size:15px}.card{background:var(--carte);border-radius:16px;padding:18px;margin-top:14px}
+.tete{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.prix{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.puce{display:inline-block;border-radius:99px;padding:6px 14px;font-weight:650}.puce.moins{background:var(--contre-f)}.puce.plus{background:var(--pour-f)}.puce.neutre{background:var(--trait)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--encre);font-family:inherit}svg .g{fill:var(--gris)}
+.centre{text-align:center}.gros{font-size:56px;font-weight:750;line-height:1;margin-top:-6px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}.trois b{display:block;font-size:15px;line-height:1.25;min-height:2.5em}
+.bar{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin-top:12px}.piste{position:relative;height:20px;background:var(--trait);border-radius:4px}.piste i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}.piste u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--encre)}.bar b{font-variant-numeric:tabular-nums;text-align:right}
+table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin-top:8px}th{font-size:13px;font-weight:500;color:var(--gris);vertical-align:bottom}td{white-space:nowrap;border-radius:8px;text-align:center;padding:9px 1px;font-variant-numeric:tabular-nums;font-weight:650;font-size:clamp(13px,3.6vw,16px)}td small{display:block;font-weight:400;color:var(--gris);font-size:13px}td.p{background:var(--pour-f)}td.m{background:var(--contre-f)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--gris);margin-top:8px}.leg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--trait)}.row span:last-child{text-align:right;color:var(--gris)}
+#bulle{min-height:1.4em;font-size:15px}details summary{cursor:pointer;font-weight:650;padding:6px 0}
+</style></head><body><main>
+<div class="tete"><div><h1>Marché Bitcoin</h1><div class="sub" id="maj">Chargement…</div></div><div class="prix" id="prix">–</div></div>
+<div id="moteur" hidden>
+<section class="card centre"><h2>Vers où ça penche, sur 90 jours</h2><div id="cadran"></div><div class="gros" id="pct"></div><div id="phrase" style="margin-top:8px"></div><div class="lab" id="marge" style="margin-top:6px"></div></section>
+<section class="card"><h2>Les 3 forces qui comptent le plus</h2><div class="trois" id="forces"></div><div id="autres" style="margin-top:12px"></div></section>
+<section class="card"><h2>La tendance du moment</h2><div id="regime" style="margin-top:8px"></div></section>
+<section class="card"><h2>Quand le moteur parlait, qu'est-ce qui arrivait ?</h2><div class="lab">Part des fois où le prix était plus haut 90 jours après. Le trait vertical est l’habitude.</div><div id="bilan"></div><div class="lab" id="preuve" style="margin-top:12px"></div></section>
+<section class="card"><h2>Une année sur quatre</h2><div class="lab">Gain ou perte de chaque année, rangé par cycle de 4 ans.</div><table id="annees"></table><div class="lab" id="cycle" style="margin-top:8px"></div></section>
+<section class="card"><h2>Le prix et l'avis du moteur depuis 2016</h2><div id="histo"></div><div id="bulle" class="lab">Touche le graphique pour voir une date.</div><div class="leg"><span style="--c:var(--pour)">Favorable</span><span style="--c:var(--neutre)">Neutre</span><span style="--c:var(--contre)">Contraire</span></div></section>
+</div>
+<section class="card"><h2>Les chiffres de l'heure</h2><div id="releve"></div></section>
+<section class="card"><details><summary>Comment ça marche, et les limites</summary><div class="lab" id="limites"></div></details></section>
+</main><script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(t,p,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
+function sv(t,p,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
+function nb(n,d){return n==null||isNaN(n)?'–':Number(n).toLocaleString('fr-CA',{maximumFractionDigits:d||0})}
+function pt(cx,cy,r,f){var a=Math.PI*(1-f);return[cx+r*Math.cos(a),cy-r*Math.sin(a)]}
+function arc(s,cx,cy,r,a,b,w,c){var p=pt(cx,cy,r,a),q=pt(cx,cy,r,b);sv('path',s,{d:'M'+p+' A'+r+' '+r+' 0 0 1 '+q,fill:'none',stroke:c,'stroke-width':w})}
+function aiguille(s,cx,cy,r,f,w){var p=pt(cx,cy,r,Math.max(.02,Math.min(.98,f)));sv('line',s,{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:'var(--encre)','stroke-width':w,'stroke-linecap':'round'});sv('circle',s,{cx:cx,cy:cy,r:w*1.6,fill:'var(--encre)'})}
+var MOT={plus:'favorables',neutre:'partagés',moins:'contraires'},COUL={plus:'var(--pour)',neutre:'var(--neutre)',moins:'var(--contre)'};
+function dessiner(m){
+ var h=m.horizons['90'],z=h.zones[h.zone];$('moteur').hidden=false;$('prix').textContent=nb(m.prix)+' $';
+ $('maj').textContent='Moteur calculé le '+new Date(m.maj).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
+ var s=sv('svg',$('cadran'),{viewBox:'0 0 360 205',role:'img','aria-label':z.hausse+' % de hausses à 90 jours dans des conditions semblables, habitude '+h.base+' %'});
+ arc(s,180,178,132,0,.445,24,'var(--contre)');arc(s,180,178,132,.455,.595,24,'var(--neutre)');arc(s,180,178,132,.605,1,24,'var(--pour)');
+ var a=pt(180,178,114,h.base/100),b=pt(180,178,150,h.base/100),c=pt(180,178,162,h.base/100);sv('line',s,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--encre)','stroke-width':3});
+ sv('text',s,{x:c[0]+2,y:c[1]+2,'font-size':13,'class':'g'},'habitude '+h.base+' %');
+ aiguille(s,180,178,100,z.hausse/100,6);sv('text',s,{x:48,y:200,'font-size':15,'text-anchor':'middle'},'Baisse');sv('text',s,{x:312,y:200,'font-size':15,'text-anchor':'middle'},'Hausse');
+ $('pct').textContent=z.hausse+' %';$('phrase').textContent='Les vents sont '+MOT[h.zone]+'. Dans ces conditions, le prix a monté '+z.hausse+' fois sur 100. D\'habitude, c\'est '+h.base+'.';
+ $('marge').textContent='Marge d\'erreur : entre '+z.bas+' et '+z.haut+'. Sur 30 jours : '+h30(m)+'.';
+ function etat(v){return v>.2?'plus':v<-.2?'moins':'neutre'}var DIT={plus:'▲ aide',neutre:'● neutre',moins:'▼ freine'};
+ h.votes.forEach(function(v,i){var e=etat(v.vote);if(i<3){var d=el('div',$('forces'));var g=sv('svg',d,{viewBox:'0 0 120 72',role:'img','aria-label':v.nom+' : '+DIT[e]});arc(g,60,62,46,0,.395,11,'var(--contre)');arc(g,60,62,46,.41,.59,11,'var(--neutre)');arc(g,60,62,46,.605,1,11,'var(--pour)');aiguille(g,60,62,34,(v.vote+1)/2,3.5);el('b',d,v.nom);el('span',d,DIT[e],'lab')}
+  else{var r=el('div',$('autres'),null,'row');el('span',r,v.nom);el('span',r,DIT[e])}});
+ var rg=m.regime,rc={haussier:'plus',baissier:'moins',transition:'neutre'}[rg.etat];el('span',$('regime'),{haussier:'▲ Marché haussier',baissier:'▼ Marché baissier',transition:'● En transition'}[rg.etat],'puce '+rc);el('div',$('regime'),'Le prix est '+nb(Math.abs(rg.ecart_200j))+' % '+(rg.ecart_200j<0?'sous':'au-dessus de')+' sa moyenne de 200 jours.','lab').style.marginTop='8px';
+ [['plus','Favorable'],['neutre','Neutre'],['moins','Contraire']].forEach(function(k){var q=h.zones[k[0]],r=el('div',$('bilan'),null,'bar');el('span',r,k[1]);var p=el('div',r,null,'piste'),i=el('i',p),u=el('u',p);i.style.width=q.hausse+'%';i.style.background=COUL[k[0]];u.style.left=h.base+'%';el('b',r,q.hausse+' %')});
+ $('preuve').textContent='Testé de 2016 à 2026 sans jamais voir le futur. L\'avis favorable repose sur environ '+h.zones.plus.periodes+' périodes de 90 jours distinctes, l\'avis contraire sur seulement '+h.zones.moins.periodes+'.';
+ var t=$('annees'),tr=el('tr',t);['Halving','1 an après','2 ans après','3 ans après'].forEach(function(x){el('th',tr,x)});
+ var A={};m.annees.forEach(function(x){A[x[0]]=x[1]});var fin=m.annees[m.annees.length-1][0];
+ for(var y=2012;y<=fin;y+=4){tr=el('tr',t);for(var k=0;k<4;k++){var v=A[y+k];if(v==null){el('td',tr,'');continue}var td=el('td',tr,(v>0?'+':'−')+nb(Math.abs(v))+' %',v>0?'p':'m');el('small',td,y+k)}}
+ var rouges=[],y2;for(y2=2014;y2<=fin;y2+=4)rouges.push(y2);$('cycle').textContent='« 2 ans après » a baissé à chaque fois : '+rouges.join(', ')+'. C\'est frappant, mais ça ne fait que '+rouges.length+' cycles.';
+ if(rouges.some(function(y){return A[y]>0}))$('cycle').textContent='';
+ histo(m.historique);
+ $('limites').textContent='Le moteur a '+29+' indicateurs gratuits en banque. Deux fois par année, il garde les 5 qui ont été les plus constants dans le passé, et chacun vote. Les cas passés se chevauchent, donc la marge d\'erreur est large. Le moteur s\'est trompé en 2018 et en 2023. Il donne une direction probable, pas un prix, et ne dit pas quoi acheter ni vendre.';
+}
+function h30(m){var h=m.horizons['30'],z=h.zones[h.zone];return z.hausse+' % contre '+h.base+' % d\'habitude'}
+function zn(s){return s>.2?'plus':s<-.2?'moins':'neutre'}
+function histo(H){var W=innerWidth<600?380:720,Ht=innerWidth<600?250:330,g=8,d=8,b=28,t=10,s=sv('svg',$('histo'),{viewBox:'0 0 '+W+' '+Ht,role:'img','aria-label':'Prix du Bitcoin depuis 2016, coloré selon l\'avis du moteur'});
+ var T=H.map(function(x){return+new Date(x[0])}),lo=Math.log(300),hi=Math.log(160000),X=function(v){return g+(v-T[0])/(T[T.length-1]-T[0])*(W-g-d)},Y=function(p){return t+(hi-Math.log(p))/(hi-lo)*(Ht-t-b)};
+ [[1000,'1 000 $'],[10000,'10 000 $'],[100000,'100 000 $']].forEach(function(k){sv('line',s,{x1:g,x2:W-d,y1:Y(k[0]),y2:Y(k[0]),stroke:'var(--trait)'});sv('text',s,{x:g,y:Y(k[0])-5,'font-size':14,'class':'g'},k[1])});
+ for(var y=2016;y<=new Date(T[T.length-1]).getFullYear();y+=(W<600?4:2))sv('text',s,{x:X(Math.max(T[0],+new Date(y+'-01-01'))),y:Ht-7,'font-size':14,'class':'g'},y);
+ for(var i=1;i<H.length;i++)sv('line',s,{x1:X(T[i-1]),y1:Y(H[i-1][1]),x2:X(T[i]),y2:Y(H[i][1]),stroke:COUL[zn(H[i][2])],'stroke-width':3.5,'stroke-linecap':'round'});
+ var l=sv('line',s,{y1:t,y2:Ht-b,stroke:'var(--gris)',visibility:'hidden'}),r=sv('circle',s,{r:6,fill:'var(--encre)',stroke:'var(--carte)','stroke-width':2,visibility:'hidden'});
+ function f(e){var q=s.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*W,k=0,m=1e9;T.forEach(function(v,i){var a=Math.abs(X(v)-x);if(a<m){m=a;k=i}});l.setAttribute('x1',X(T[k]));l.setAttribute('x2',X(T[k]));r.setAttribute('cx',X(T[k]));r.setAttribute('cy',Y(H[k][1]));l.setAttribute('visibility','visible');r.setAttribute('visibility','visible');$('bulle').textContent=new Date(H[k][0]+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})+' : '+nb(H[k][1])+' $, avis '+{plus:'favorable',neutre:'neutre',moins:'contraire'}[zn(H[k][2])]}
+ s.addEventListener('pointermove',f);s.addEventListener('pointerdown',f)}
+function releve(j){var d=j.donnees||{},R=$('releve');function L(n,v){if(v==null)return;var r=el('div',R,null,'row');el('span',r,n);el('span',r,v)}
+ function der(o){try{return o.chart.result[0].indicators.quote[0].close.filter(function(x){return x!=null}).pop()}catch(e){return null}}
+ el('div',R,'Relevé du '+new Date(j.heure).toLocaleString('fr-CA',{dateStyle:'long',timeStyle:'short'})+((j.erreurs||[]).length?', '+j.erreurs.length+' source(s) en panne':''),'lab').style.marginBottom='8px';
+ var p=d.coinbase_prix;if(p)L('Prix sur Coinbase',nb(p.price)+' $');
+ var f=d.peur_avidite&&d.peur_avidite.data&&d.peur_avidite.data[0];if(f){var v=+f.value;L('Humeur des gens',v+' sur 100, '+(v<=25?'grande peur':v<45?'peur':v<=55?'neutre':v<75?'avidité':'grande avidité'))}
+ var c=d.coinbase_carnet;if(c&&c.volume_achats_50!=null)L('Offres proches du prix',nb(c.volume_achats_50,1)+' BTC à l\'achat, '+nb(c.volume_ventes_50,1)+' à la vente');
+ var o=d.okx_financement&&d.okx_financement.data&&d.okx_financement.data[0];if(o)L('Taux de financement (OKX)',nb(o.fundingRate*100,4)+' %');
+ var x=d.deribit_options;if(x&&x.encours_calls)L('Options : paris à la hausse / à la baisse',nb(x.encours_calls)+' / '+nb(x.encours_puts)+' BTC');
+ if(d.stablecoins&&d.stablecoins.total_usd)L('Stablecoins en circulation',nb(d.stablecoins.total_usd/1e9)+' milliards $');
+ var a=der(d.dollar);if(a)L('Dollar américain (DXY)',nb(a,2));a=der(d.nasdaq);if(a)L('Nasdaq',nb(a)+' points');a=der(d.or);if(a)L('Or',nb(a)+' $ l\'once');
+ if(d.mempool_frais)L('Frais du réseau',d.mempool_frais.fastestFee+' sat/vB');if(d.hashrate)L('Puissance du réseau',nb(d.hashrate.currentHashrate/1e18)+' EH/s')}
+function charge(u,f,ko){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(f).catch(function(e){console.error(e);ko()})}
+charge('data/moteur.json',dessiner,function(){$('maj').textContent='Le calcul du moteur n\'est pas disponible.'});
+charge('data/latest.json',releve,function(){$('releve').textContent='Aucun relevé disponible.'});
 </script></body></html>

@@ -27,12 +27,32 @@ def lire(url):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
+def alleger(nom, d):
+    """Garde l'essentiel des grosses réponses (sinon 3,7 Mo par heure)."""
+    if nom == "coinbase_carnet" and "bids" in d:
+        vol = lambda c: round(sum(float(x[1]) for x in c[:50]), 4)
+        return {"meilleur_achat": d["bids"][0][0], "meilleure_vente": d["asks"][0][0],
+                "volume_achats_50": vol(d["bids"]), "volume_ventes_50": vol(d["asks"]),
+                "nb_achats": len(d["bids"]), "nb_ventes": len(d["asks"])}
+    if nom == "deribit_options" and "result" in d:
+        r = d["result"]
+        enc = lambda t: round(sum(x.get("open_interest") or 0 for x in r if x["instrument_name"].endswith(t)), 1)
+        return {"contrats": len(r), "encours_calls": enc("-C"), "encours_puts": enc("-P"),
+                "volume": round(sum(x.get("volume") or 0 for x in r), 1)}
+    if nom == "stablecoins" and "peggedAssets" in d:
+        usd = {a["symbol"]: (a.get("circulating") or {}).get("peggedUSD") or 0 for a in d["peggedAssets"]}
+        total = sum((a.get("circulating") or {}).get("peggedUSD") or 0 for a in d["peggedAssets"])
+        return {"total_usd": round(total), "USDT": round(usd.get("USDT", 0)), "USDC": round(usd.get("USDC", 0))}
+    if nom == "hashrate" and "currentHashrate" in d:
+        return {"currentHashrate": d["currentHashrate"], "currentDifficulty": d.get("currentDifficulty")}
+    return d
+
 def main():
     maintenant = datetime.datetime.now(datetime.timezone.utc).replace(minute=0, second=0, microsecond=0)
     entree = {"heure": maintenant.isoformat(), "donnees": {}, "erreurs": []}
     for nom, url in SOURCES.items():
         try:
-            entree["donnees"][nom] = lire(url)
+            entree["donnees"][nom] = alleger(nom, lire(url))
         except Exception as e:
             entree["erreurs"].append({"source": nom, "erreur": str(e)[:200]})
     nom_fichier = maintenant.strftime("data/horaire/%Y-%m-%d-%H.json")

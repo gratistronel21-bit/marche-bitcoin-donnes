@@ -1,1 +1,9 @@
-# marche-bitcoin-donnes
+# Marché Bitcoin, données publiques
+
+Page : https://gratistronel21-bit.github.io/marche-bitcoin-donnes/
+
+- `scripts/collecte.py` : relevé horaire de 18 sources publiques, sans clé ni compte.
+- `scripts/moteur.py` : moteur de direction, calculé une fois par jour. Il choisit ses indicateurs avec le passé seulement, puis publie ce qui est arrivé dans des conditions semblables.
+- `index.html` : la page qui affiche tout.
+
+Description de probabilités passées. Ni prix cible, ni conseil d'achat ou de vente.
