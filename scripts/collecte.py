@@ -51,6 +51,56 @@ def alleger(nom, d):
         return [{"hauteur": b["height"], "heure": b["timestamp"], "btc_deplaces": round(b["extras"]["totalOutputAmt"] / 1e8, 1)} for b in d]
     return d
 
+CARNETS = {
+    "coinbase": ("https://api.exchange.coinbase.com/products/BTC-USD/book?level=2", lambda d: (d["bids"], d["asks"])),
+    "kraken": ("https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=500", lambda d: (lambda r: (r["bids"], r["asks"]))(next(iter(d["result"].values())))),
+    "okx": ("https://www.okx.com/api/v5/market/books-full?instId=BTC-USDT&sz=5000", lambda d: (d["data"][0]["bids"], d["data"][0]["asks"])),
+    "bitfinex": ("https://api-pub.bitfinex.com/v2/book/tBTCUSD/P2?len=250", lambda d: ([(x[0], x[2]) for x in d if x[2] > 0], [(x[0], -x[2]) for x in d if x[2] < 0])),
+    "gemini": ("https://api.gemini.com/v1/book/btcusd?limit_bids=0&limit_asks=0", lambda d: ([(x["price"], x["amount"]) for x in d["bids"]], [(x["price"], x["amount"]) for x in d["asks"]])),
+    "bitstamp": ("https://www.bitstamp.net/api/v2/order_book/btcusd/", lambda d: (d["bids"], d["asks"])),
+}
+PAS = 500  # dollars par palier
+
+def murs(maintenant):
+    """Ordres d'achat et de vente en attente, additionnés par palier de prix (montants seulement)."""
+    out = {"heure": maintenant.isoformat(), "pas": PAS, "plateformes": {}, "erreurs": []}
+    prix = None
+    for nom, (url, extraire) in CARNETS.items():
+        try:
+            achats, ventes = extraire(lire(url))
+            prix = prix or float(achats[0][0])
+            out["plateformes"][nom] = {}
+            for cle, cote in (("achats", achats), ("ventes", ventes)):
+                paliers = {}
+                for x in cote:
+                    p, q = float(x[0]), float(x[1])
+                    if prix * 0.7 <= p <= prix * 1.3:
+                        k = int(p // PAS) * PAS
+                        paliers[k] = paliers.get(k, 0) + q
+                out["plateformes"][nom][cle] = [[k, round(v, 1)] for k, v in sorted(paliers.items()) if v >= 0.05]
+        except Exception as e:
+            out["erreurs"].append({"source": nom, "erreur": str(e)[:200]})
+    out["prix"] = prix
+    with open("data/murs.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+    try:
+        with open("data/murs_histo.json", encoding="utf-8") as f:
+            H = json.load(f)
+    except FileNotFoundError:
+        H = []
+    total = {}
+    for pl in out["plateformes"].values():
+        for signe, cle in ((1, "achats"), (-1, "ventes")):
+            for k, v in pl[cle]:
+                total.setdefault(signe, {}).setdefault(k // 1000, 0)
+                total[signe][k // 1000] += v
+    H = [h for h in H if h["h"] != out["heure"]]
+    H.append({"h": out["heure"], "p": prix, "n": len(out["plateformes"]), "a": [[k, round(v)] for k, v in total.get(1, {}).items() if v >= 1],
+              "v": [[k, round(v)] for k, v in total.get(-1, {}).items() if v >= 1]})
+    with open("data/murs_histo.json", "w", encoding="utf-8") as f:
+        json.dump(H[-24 * 60:], f, separators=(",", ":"))  # 60 jours
+    print("murs:", len(out["plateformes"]), "plateformes, erreurs:", len(out["erreurs"]))
+
 def main():
     maintenant = datetime.datetime.now(datetime.timezone.utc).replace(minute=0, second=0, microsecond=0)
     entree = {"heure": maintenant.isoformat(), "donnees": {}, "erreurs": []}
@@ -67,6 +117,7 @@ def main():
     with open("data/latest.json", "w", encoding="utf-8") as f:
         json.dump(entree, f, ensure_ascii=False, indent=1)
     print(nom_fichier, "erreurs:", len(entree["erreurs"]))
+    murs(maintenant)
 
 if __name__ == "__main__":
     main()

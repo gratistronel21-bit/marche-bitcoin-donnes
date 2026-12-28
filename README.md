@@ -2,7 +2,7 @@
 
 Page : https://gratistronel21-bit.github.io/marche-bitcoin-donnes/
 
-- `scripts/collecte.py` : relevé horaire de 19 sources publiques, sans clé ni compte.
+- `scripts/collecte.py` : relevé horaire de 19 sources et des ordres en attente de 6 plateformes publiques, sans clé ni compte.
 - `scripts/moteur.py` : moteur de direction, calculé une fois par jour. Il choisit ses indicateurs avec le passé seulement, puis publie ce qui est arrivé dans des conditions semblables.
 - `index.html` : la page qui affiche tout.
 
