@@ -257,7 +257,7 @@ def deux_cles(D, p):
             creux = creux[creux.idxmax():]
             fois.append({"date": str(d.date()), "prix": round(float(p[d]), 1 if p[d] < 100 else 0), "creux": round(float(creux.min()), 1 if creux.min() < 100 else 0),
                          "pire": round(100 * (float(an.min() / p[d]) - 1)), "un_an": round(100 * (float(an.iloc[-1] / p[d]) - 1)) if fini else None})
-    return {"cle1": bool(c1.iloc[-1]), "cle2": bool(g.iloc[-1] > 0), "date": str(g.index[-1].date()), "jours_perte": int(perte.iloc[-180:].sum()),
+    return {"cle1": bool(c1.iloc[-1]), "cle2": bool(g.iloc[-1] > 0), "date": str(g.index[-1].date()), "jours_perte": int(perte.iloc[-180:].sum()), "a_perte": bool(perte.iloc[-1]), "cout": round(float((p / m).dropna().iloc[-1])),
             "flux30": round(100 * float(g.iloc[-1]), 1), "milliards30": round(float(argent.iloc[-1] - argent.iloc[-31]) / 1e9), "serie": [round(100 * float(x), 1) for x in g.iloc[-90:]], "fois": fois}
 
 

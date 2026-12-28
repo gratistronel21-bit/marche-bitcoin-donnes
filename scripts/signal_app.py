@@ -61,6 +61,9 @@ def main():
     if allume and (maintenant.date() - dt.date.fromisoformat(allume[-1]["date"])).days <= 3:
         ajouter("cles", "achat", "fort", f"Signal fort d'achat : les deux clés, à {nb(prix)} $",
                 "La peur a vidé le marché et l'argent revient. Depuis 2011 : plus haut un an après, cinq fois sur cinq.", prix, 180)
+    if cles.get("a_perte"):
+        ajouter("perte", "achat", "bon", f"Zone à satoshis : Bitcoin à {nb(prix)} $",
+                f"Le détenteur moyen est à perte (coût moyen {nb(cles['cout'])} $). Acheter seulement dans ces moments a donné 28 % plus de sats qu'acheter chaque semaine depuis 2018, mais 20 % de moins de 2014 à 2017.", prix, 30)
     fin, avant = finis[-1], finis[-30:-1]
     stats, tend = moteur.get("signaux") or {}, "hausse" if fin > moy else "baisse"
     for cle, vrai, mot in (("bas", fin <= min(avant), "bas"), ("haut", fin >= max(avant), "haut")):
@@ -78,8 +81,8 @@ def main():
     fort = [e for e in E if e["force"] == "fort" and (maintenant - dt.datetime.fromisoformat(e["t"])).total_seconds() < 3 * 86400]
     out = {"heure": maintenant.isoformat(timespec="seconds"), "prix": round(prix), "hausse": hausse, "moy200": round(moy), "journee": date_fin,
            "semaine": place(prix, finis[-7:]), "mois": place(prix, finis[-30:]), "annee": place(prix, finis[-365:]),
-           "etat": "fort" if fort else "bas" if prix <= min(finis[-30:]) else "haut" if prix >= max(finis[-30:]) else "rien",
-           "purge": bool(pg), "cle1": cles.get("cle1"), "cle2": cles.get("cle2"), "p90": (moteur.get("horizons", {}).get("90", {}) or {}).get("p"), "envois": E[-60:]}
+           "etat": "fort" if fort else "bas" if prix <= min(finis[-30:]) else "haut" if prix >= max(finis[-30:]) else "perte" if cles.get("a_perte") else "rien",
+           "purge": bool(pg), "cle1": cles.get("cle1"), "cle2": cles.get("cle2"), "p90": (moteur.get("horizons", {}).get("90", {}) or {}).get("p"), "sats50": round(50e8 / prix), "sats50_an": round(sum(50e8 / x for x in finis[-365:]) / len(finis[-365:])), "a_perte": cles.get("a_perte"), "cout": cles.get("cout"), "envois": E[-60:]}
     with open("data/signaux.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(len(finis), "jours |", json.dumps(out, ensure_ascii=False)[:600], "| nouveaux :", nouveaux)
