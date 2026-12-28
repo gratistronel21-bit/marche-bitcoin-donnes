@@ -261,6 +261,26 @@ def deux_cles(D, p):
             "flux30": round(100 * float(g.iloc[-1]), 1), "milliards30": round(float(argent.iloc[-1] - argent.iloc[-31]) / 1e9), "serie": [round(100 * float(x), 1) for x in g.iloc[-90:]], "fois": fois}
 
 
+def signaux(p):
+    """Ce qui a suivi les fins de journée au plus bas ou au plus haut de 30 jours, depuis 2018, selon la tendance."""
+    haut = p > p.rolling(200).mean()
+    mois = p.rolling(31, center=True)
+    R = {}
+    for nom, s, vrai in (("bas", p == p.rolling(30).min(), p / mois.min() - 1), ("haut", p == p.rolling(30).max(), 1 - p / mois.max())):
+        for tend, t in (("hausse", haut), ("baisse", ~haut)):
+            jours, dernier = [], None
+            for d in p.index[(s & t).values]:
+                if d >= pd.Timestamp("2018-01-01") and (dernier is None or (d - dernier).days >= 14):
+                    jours.append(d)
+                    dernier = d
+            r = {"n": len(jours), "pres": round(100 * float((vrai[jours].dropna() < 0.03).mean()))}
+            for h in (7, 30):
+                f = (p.shift(-h) / p - 1)["2018":]
+                r[f"j{h}"] = [round(100 * float((f[jours].dropna() > 0).mean())), round(100 * float((f[t["2018":]].dropna() > 0).mean()))]
+            R[f"{nom}_{tend}"] = r
+    return R
+
+
 def journal(sortie):
     """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
     try:
@@ -302,6 +322,7 @@ def main():
     sortie["cycle"] = zones_cycle(D, p)
     sortie["histoire"] = histoire(D, p)
     sortie["cles"] = deux_cles(D, p)
+    sortie["signaux"] = signaux(p)
     J = journal(sortie)
     for x in J:  # note les avis vieux de 90 jours
         fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
@@ -315,7 +336,7 @@ def main():
                          "bilan": {z: [sum(x["monte"] for x in notes if x["zone"] == z), sum(x["zone"] == z for x in notes)] for z in ("plus", "neutre", "moins")}}
     with open("data/moteur.json", "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
-    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "cles", "journal")}, ensure_ascii=False))
+    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "signaux", "journal")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ Page : https://gratistronel21-bit.github.io/marche-bitcoin-donnes/
 - `scripts/moteur.py` : moteur de direction, calculé une fois par jour. Il choisit ses indicateurs avec le passé seulement, puis publie ce qui est arrivé dans des conditions semblables.
 - `scripts/purge.py` : chaque heure, repère les liquidations massives (positions ouvertes de Binance, alerte rapide d'OKX).
 - `scripts/gros.py` : une fois par nuit, qui achète la peur et qui achète l'euphorie (détenteurs patients : bitcoin-data.com; fonds : tftc.io; sociétés et États : CoinGecko). Montants publics seulement.
+- `scripts/signal_app.py` et `signal.html` : l'app de signaux, avec le résultat de chaque signal envoyé.
 - `index.html` : la page qui affiche tout.
 
 Description de probabilités passées. Ni prix cible, ni conseil d'achat ou de vente.

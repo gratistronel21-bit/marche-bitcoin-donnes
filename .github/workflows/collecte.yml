@@ -16,6 +16,8 @@ jobs:
       - run: python scripts/collecte.py
       - run: python scripts/purge.py
         continue-on-error: true
+      - run: python scripts/signal_app.py
+        continue-on-error: true
       - name: Enregistrer les données
         run: |
           git config user.name 'collecte-bot'
