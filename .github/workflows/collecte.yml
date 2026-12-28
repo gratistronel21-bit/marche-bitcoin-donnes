@@ -1,10 +1,12 @@
 name: Collecte horaire
 on:
   schedule:
-    - cron: '5 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: collecte
 jobs:
   collecte:
     runs-on: ubuntu-latest
@@ -13,12 +15,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - id: garde
+        run: |
+          age=$(python3 -c "import json,datetime as d;print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open('data/signaux.json'))['heure'])).total_seconds()//60))" || echo 999)
+          echo "dernier calcul : $age minutes"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$age" -lt 40 ]; then echo "faire=non" >> "$GITHUB_OUTPUT"; else echo "faire=oui" >> "$GITHUB_OUTPUT"; fi
       - run: python scripts/collecte.py
+        if: steps.garde.outputs.faire == 'oui'
       - run: python scripts/purge.py
+        if: steps.garde.outputs.faire == 'oui'
         continue-on-error: true
       - run: python scripts/signal_app.py
+        if: steps.garde.outputs.faire == 'oui'
         continue-on-error: true
       - name: Enregistrer les données
+        if: steps.garde.outputs.faire == 'oui'
         run: |
           git config user.name 'collecte-bot'
           git config user.email 'collecte-bot@users.noreply.github.com'
