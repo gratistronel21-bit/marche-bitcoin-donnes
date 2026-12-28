@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: collecte
 jobs:
@@ -37,3 +38,10 @@ jobs:
           git diff --cached --quiet || git commit -m 'Relevé horaire' -m 'Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>' -m 'Claude-Session: https://claude.ai/code/session_01VakbQpbnUN9eFC6dfxbKfH'
           git pull --rebase
           git push
+      - name: Relancer la chaîne si elle s'est arrêtée
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w chaine.yml -L 5 --json status -q '[.[]|select(.status!="completed")]|length')
+          if [ "$n" = 0 ]; then gh workflow run chaine.yml -R "$GITHUB_REPOSITORY" --ref main; fi
