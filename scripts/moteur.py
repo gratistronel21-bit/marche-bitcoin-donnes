@@ -238,6 +238,29 @@ def histoire(D, p):
             "jours_a_perte": int((v[C[-1]["haut"]:] < 1).sum()), "reserves": round(float(r.iloc[-1])), "reserves_90j": round(100 * (float(r.iloc[-1] / r.iloc[-91]) - 1), 1)}
 
 
+def deux_cles(D, p):
+    """Clé 1 : le détenteur moyen a été à perte dans les 180 derniers jours.
+    Clé 2 : l'argent investi (valeur de chaque bitcoin à son dernier déplacement) recommence à monter sur 30 jours,
+    après être sorti plus de 60 % des 120 jours d'avant."""
+    m = D.CapMVRVCur.ffill(limit=3)
+    argent = (p * D.SplyCur.ffill(limit=3) / m).dropna()["2011-01":]
+    g = argent / argent.shift(30) - 1
+    perte = (m < 1).reindex(g.index)
+    c1 = perte.rolling(180, min_periods=1).max() > 0
+    c = c1 & (g > 0) & (g.shift(1) <= 0) & ((g < 0).rolling(120).mean().shift(1) > .6)
+    fois, dernier = [], None
+    for d in c.index[c.values]:
+        if dernier is None or (d - dernier).days >= 180:
+            dernier, an = d, p[d:d + pd.Timedelta(days=365)]
+            fini = len(an) > 365
+            creux = p[d - pd.Timedelta(days=900):d]
+            creux = creux[creux.idxmax():]
+            fois.append({"date": str(d.date()), "prix": round(float(p[d]), 1 if p[d] < 100 else 0), "creux": round(float(creux.min()), 1 if creux.min() < 100 else 0),
+                         "pire": round(100 * (float(an.min() / p[d]) - 1)), "un_an": round(100 * (float(an.iloc[-1] / p[d]) - 1)) if fini else None})
+    return {"cle1": bool(c1.iloc[-1]), "cle2": bool(g.iloc[-1] > 0), "date": str(g.index[-1].date()), "jours_perte": int(perte.iloc[-180:].sum()),
+            "flux30": round(100 * float(g.iloc[-1]), 1), "milliards30": round(float(argent.iloc[-1] - argent.iloc[-31]) / 1e9), "serie": [round(100 * float(x), 1) for x in g.iloc[-90:]], "fois": fois}
+
+
 def journal(sortie):
     """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
     try:
@@ -278,6 +301,7 @@ def main():
     sortie["annees"] = [[int(i.year), round(100 * v)] for i, v in an.items()]
     sortie["cycle"] = zones_cycle(D, p)
     sortie["histoire"] = histoire(D, p)
+    sortie["cles"] = deux_cles(D, p)
     J = journal(sortie)
     for x in J:  # note les avis vieux de 90 jours
         fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
@@ -291,7 +315,7 @@ def main():
                          "bilan": {z: [sum(x["monte"] for x in notes if x["zone"] == z), sum(x["zone"] == z for x in notes)] for z in ("plus", "neutre", "moins")}}
     with open("data/moteur.json", "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
-    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "histoire", "journal")}, ensure_ascii=False))
+    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "cles", "journal")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ Page : https://gratistronel21-bit.github.io/marche-bitcoin-donnes/
 
 - `scripts/collecte.py` : relevé horaire de 19 sources et des ordres en attente de 6 plateformes publiques, sans clé ni compte.
 - `scripts/moteur.py` : moteur de direction, calculé une fois par jour. Il choisit ses indicateurs avec le passé seulement, puis publie ce qui est arrivé dans des conditions semblables.
+- `scripts/gros.py` : une fois par nuit, qui achète la peur et qui achète l'euphorie (détenteurs patients : bitcoin-data.com; fonds : tftc.io; sociétés et États : CoinGecko). Montants publics seulement.
 - `index.html` : la page qui affiche tout.
 
 Description de probabilités passées. Ni prix cible, ni conseil d'achat ou de vente.
