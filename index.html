@@ -19,6 +19,8 @@ table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;
 <div class="tete"><div><h1>Marché Bitcoin</h1><div class="sub" id="maj">Chargement…</div></div><div class="prix" id="prix">–</div></div>
 <div id="moteur" hidden>
 <section class="card centre"><h2>Creux ou sommet ?</h2><div id="cz"></div><div id="czp" style="margin-top:4px"></div><div class="lab" id="czm" style="margin-top:8px"></div></section>
+<section class="card"><h2>La peur et l’euphorie, depuis 2011</h2><div class="lab">Chaque grand sommet, puis le creux qui a suivi.</div><table id="hc"></table><div id="hct" style="margin-top:8px"></div></section>
+<section class="card"><h2>Quand le détenteur moyen est à perte</h2><div class="lab">C’est le moment où les gens ont peur et vendent. Part des jours où le prix était plus haut ensuite.</div><table id="pe"></table><div class="lab" id="pet" style="margin-top:8px"></div></section>
 <section class="card"><h2>Les creux d’avant</h2><div class="lab">Chaque fois que l’aiguille est entrée dans la zone de creux.</div><table id="crx"></table><div class="lab" id="crt" style="margin-top:8px"></div></section>
 <section class="card"><h2>Dans un creux, après combien de temps ça remonte ?</h2><div class="lab">Part des jours où le prix était plus haut ensuite. Ces jours viennent de seulement 4 creux.</div><table id="sui"></table><div class="lab" id="som" style="margin-top:8px"></div></section>
 <section class="card centre"><h2>Vers où ça penche, sur 90 jours</h2><div id="cadran"></div><div class="gros" id="pct"></div><div id="phrase" style="margin-top:8px"></div><div class="lab" id="marge" style="margin-top:6px"></div></section>
@@ -57,7 +59,7 @@ function dessiner(m){
  var rg=m.regime,rc={haussier:'plus',baissier:'moins',transition:'neutre'}[rg.etat];el('span',$('regime'),{haussier:'▲ Marché haussier',baissier:'▼ Marché baissier',transition:'● En transition'}[rg.etat],'puce '+rc);el('div',$('regime'),'Le prix est '+nb(Math.abs(rg.ecart_200j))+' % '+(rg.ecart_200j<0?'sous':'au-dessus de')+' sa moyenne de 200 jours.','lab').style.marginTop='8px';
  [['plus','Favorable'],['neutre','Neutre'],['moins','Contraire']].forEach(function(k){var q=h.zones[k[0]],r=el('div',$('bilan'),null,'bar');el('span',r,k[1]);var p=el('div',r,null,'piste'),i=el('i',p),u=el('u',p);i.style.width=q.hausse+'%';i.style.background=COUL[k[0]];u.style.left=h.base+'%';el('b',r,q.hausse+' %')});
  $('preuve').textContent='Testé de 2016 à 2026 sans jamais voir le futur. L\'avis favorable repose sur environ '+h.zones.plus.periodes+' périodes de 90 jours distinctes, l\'avis contraire sur seulement '+h.zones.moins.periodes+'.';
- cycle(m.cycle);
+ cycle(m.cycle);histoire(m.histoire);
  var G=$('argent'),q=el('tr',G);['','Suivre le moteur','Garder tout le temps'].forEach(function(x){el('th',q,x)});
  m.argent.forEach(function(x){q=el('tr',G);el('th',q,'Depuis '+x.debut.slice(0,4));[[x.suivre,x.chute_suivre],[x.garder,x.chute_garder]].forEach(function(v){var c=el('td',q,nb(v[0])+' $',v[0]>=100?'p':'m');el('small',c,'pire chute '+nb(v[1])+' %')})});
  $('arg').textContent='Depuis 2016, le moteur était dans le marché '+m.argent[0].investi+' % du temps.';
@@ -84,6 +86,14 @@ function cycle(c){var s=sv('svg',$('cz'),{viewBox:'0 0 360 205',role:'img','aria
  [['7','Une semaine'],['30','Un mois'],['90','Trois mois'],['365','Un an']].forEach(function(k){var v=c.suites[k[0]];r=el('tr',t);el('th',r,k[1]);el('td',r,v.creux[0]+' %',Math.abs(v.creux[0]-v.base)>=10?'c':'n');el('td',r,v.base+' %','n')});
  var so=c.sommets.filter(function(x){return x.un_an!=null}).map(function(x){return x.extreme});
  $('som').textContent='Pour les sommets, c\'est moins bon : la zone sonne trop tôt. Le prix est encore monté de '+nb(Math.min.apply(0,so))+' à '+nb(Math.max.apply(0,so))+' % après.'}
+function mo(d){return new Date(d+'T12:00').toLocaleDateString('fr-CA',{month:'short',year:'numeric'})}
+function histoire(H){var t=$('hc'),r=el('tr',t);['Sommet','Creux','Chute','Remontée'].forEach(function(x){el('th',r,x)});
+ H.cycles.forEach(function(c){r=el('tr',t);var d=el('td',r,nb(c.prix_haut)+' $','n t');el('small',d,mo(c.haut));d=el('td',r,nb(c.prix_bas)+' $','n t');el('small',d,mo(c.bas));d=el('td',r,sg(c.chute),'m');el('small',d,c.jours_chute+' jours');if(c.fois){d=el('td',r,'× '+nb(c.fois,1),'p');el('small',d,c.jours_montee+' jours')}else el('td',r,'?','n')});
+ var f=H.cycles.filter(function(c){return c.fois}).slice(1),j=f.map(function(c){return c.jours_montee}),u=H.cycles[H.cycles.length-1];
+ $('hct').textContent='Les '+f.length+' dernières remontées ont duré '+j.join(', ')+' jours, presque pareil à chaque fois. Le plus bas de ce cycle, jusqu\'ici : '+nb(u.prix_bas)+' $ le '+new Date(u.bas+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})+'. Personne ne sait encore si c\'est le vrai creux.';
+ t=$('pe');r=el('tr',t);['','À perte','Habitude'].forEach(function(x){el('th',r,x)});
+ [['7','Une semaine'],['30','Un mois'],['90','Trois mois'],['365','Un an']].forEach(function(k){var v=H.perte[k[0]];r=el('tr',t);el('th',r,k[1]);el('td',r,v[0]+' %',v[0]-v[1]>=8?'c':'n');el('td',r,v[1]+' %','n')});
+ $('pet').textContent='Dans ce cycle : '+H.jours_a_perte+' jours à perte. En ce moment, le prix est à '+nb(H.mvrv,2)+' fois le coût moyen. Ces chiffres viennent de quelques grands creux seulement.'}
 function h30(m){var h=m.horizons['30'],z=h.zones[h.zone];return z.hausse+' % contre '+h.base+' % d\'habitude'}
 function zn(s){return s>.2?'plus':s<-.2?'moins':'neutre'}
 function histo(H){var W=innerWidth<600?380:720,Ht=innerWidth<600?250:330,g=8,d=8,b=28,t=10,s=sv('svg',$('histo'),{viewBox:'0 0 '+W+' '+Ht,role:'img','aria-label':'Prix du Bitcoin depuis 2016, coloré selon l\'avis du moteur'});

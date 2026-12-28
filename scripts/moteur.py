@@ -213,6 +213,31 @@ def zones_cycle(D, p):
             "creux": entrees(Z < bas, "min"), "sommets": entrees(Z > haut, "max")}
 
 
+def histoire(D, p):
+    """Sommets et creux de chaque cycle, et ce qui suit quand le détenteur moyen est à perte."""
+    bornes = [("2011-05-15", "2012-06-01"), ("2013-11-15", "2016-01-01"), ("2017-12-01", "2019-06-01"), ("2021-10-15", "2023-06-01"), ("2025-09-15", "2028-12-31")]
+    C = []
+    for a, b in bornes:
+        q = p[a:b]
+        haut = q.idxmax()
+        bas = q[haut:].idxmin()
+        C.append({"haut": str(haut.date()), "prix_haut": round(float(p[haut])), "bas": str(bas.date()), "prix_bas": round(float(p[bas])),
+                  "chute": round(100 * (float(p[bas] / p[haut]) - 1)), "jours_chute": (bas - haut).days})
+    for x, y in zip(C, C[1:]):
+        x["jours_montee"] = (pd.Timestamp(y["haut"]) - pd.Timestamp(x["bas"])).days
+        x["fois"] = round(y["prix_haut"] / p[pd.Timestamp(x["bas"])], 1 if y["prix_haut"] / p[pd.Timestamp(x["bas"])] < 100 else 0)
+    m = D.CapMVRVCur.ffill(limit=3).shift(1)
+    perte = {}
+    for h in (7, 30, 90, 365):
+        t = pd.DataFrame({"m": m, "f": p.shift(-h) / p - 1}).dropna()["2011-06":]
+        g = t.f[t.m < 1]
+        perte[str(h)] = [round(100 * float((g > 0).mean())), round(100 * float((t.f > 0).mean())), round(100 * float(g.median()))]
+    v = D.CapMVRVCur.dropna()
+    r = D.SplyExNtv.dropna()
+    return {"cycles": C, "perte": perte, "mvrv": round(float(v.iloc[-1]), 2), "mvrv_date": str(v.index[-1].date()),
+            "jours_a_perte": int((v[C[-1]["haut"]:] < 1).sum()), "reserves": round(float(r.iloc[-1])), "reserves_90j": round(100 * (float(r.iloc[-1] / r.iloc[-91]) - 1), 1)}
+
+
 def journal(sortie):
     """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
     try:
@@ -252,6 +277,7 @@ def main():
     an = p.resample("YE").last().pct_change().dropna()
     sortie["annees"] = [[int(i.year), round(100 * v)] for i, v in an.items()]
     sortie["cycle"] = zones_cycle(D, p)
+    sortie["histoire"] = histoire(D, p)
     J = journal(sortie)
     for x in J:  # note les avis vieux de 90 jours
         fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
@@ -265,7 +291,7 @@ def main():
                          "bilan": {z: [sum(x["monte"] for x in notes if x["zone"] == z), sum(x["zone"] == z for x in notes)] for z in ("plus", "neutre", "moins")}}
     with open("data/moteur.json", "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
-    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "cycle", "journal")}, ensure_ascii=False))
+    print(json.dumps({k: sortie[k] for k in ("prix_date", "prix", "histoire", "journal")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
