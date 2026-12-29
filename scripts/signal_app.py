@@ -3,13 +3,35 @@ FORT   : purge dans une tendance en hausse, ou feu à deux clés qui s'allume.
 REPÈRE : la journée a fini au plus bas ou au plus haut de 30 jours. Un repère montre l'endroit, il ne prédit pas la suite."""
 import datetime as dt, json, urllib.request
 
+COINBASE = "https://api.exchange.coinbase.com/products/BTC-USD/"
 OKX = "https://www.okx.com/api/v5/market/"
 UTC = dt.timezone.utc
 
 
 def lire(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
-        return json.loads(r.read())["data"]
+        return json.loads(r.read())
+
+
+def cours():
+    """Fin de chaque journée UTC, puis le prix du moment. Vrais dollars (Coinbase) ; OKX en USDT seulement en secours."""
+    auj = dt.datetime.combine(dt.datetime.now(UTC).date(), dt.time(), UTC)
+    try:
+        jours = {}
+        for a in (598, 299):
+            d, f = auj - dt.timedelta(days=a), auj - dt.timedelta(days=a - 298)
+            for x in lire(f"{COINBASE}candles?granularity=86400&start={d:%Y-%m-%dT%H:%M:%SZ}&end={f:%Y-%m-%dT%H:%M:%SZ}"):
+                jours[int(x[0]) * 1000] = float(x[4])
+        jours[int(auj.timestamp() * 1000)] = float(lire(COINBASE + "ticker")["price"])
+        t = sorted(jours)
+        if len(t) < 400 or any(b - a != 86400_000 for a, b in zip(t, t[1:])):
+            raise ValueError(f"journées manquantes ({len(t)})")
+        return jours, "Coinbase (USD)"
+    except Exception as e:
+        print("coinbase:", e)
+    L = lire(OKX + "candles?instId=BTC-USDT&bar=1Dutc&limit=300")["data"]
+    L += lire(OKX + f"history-candles?instId=BTC-USDT&bar=1Dutc&limit=100&after={L[-1][0]}")["data"]
+    return {int(x[0]): float(x[4]) for x in L}, "OKX (USDT)"
 
 
 def ouvrir(nom, sinon):
@@ -30,9 +52,7 @@ def place(prix, serie):
 
 
 def main():
-    L = lire(OKX + "candles?instId=BTC-USDT&bar=1Dutc&limit=300")
-    L += lire(OKX + f"history-candles?instId=BTC-USDT&bar=1Dutc&limit=100&after={L[-1][0]}")
-    jours = {int(x[0]): float(x[4]) for x in L}
+    jours, source = cours()
     t = sorted(jours)
     aujourd, prix = t[-1], jours[t[-1]]
     finis = [jours[k] for k in t[:-1]]
@@ -79,7 +99,7 @@ def main():
                 if k in jours:
                     e[f"j{h}"] = round(100 * (jours[k] / e["prix"] - 1), 1)
     fort = [e for e in E if e["force"] == "fort" and (maintenant - dt.datetime.fromisoformat(e["t"])).total_seconds() < 3 * 86400]
-    out = {"heure": maintenant.isoformat(timespec="seconds"), "prix": round(prix), "hausse": hausse, "moy200": round(moy), "journee": date_fin,
+    out = {"heure": maintenant.isoformat(timespec="seconds"), "prix": round(prix), "source": source, "hausse": hausse, "moy200": round(moy), "journee": date_fin,
            "semaine": place(prix, finis[-7:]), "mois": place(prix, finis[-30:]), "annee": place(prix, finis[-365:]),
            "etat": "fort" if fort else "bas" if prix <= min(finis[-30:]) else "haut" if prix >= max(finis[-30:]) else "perte" if cles.get("a_perte") else "rien",
            "purge": bool(pg), "cle1": cles.get("cle1"), "cle2": cles.get("cle2"), "p90": (moteur.get("horizons", {}).get("90", {}) or {}).get("p"), "sats50": round(50e8 / prix), "sats50_an": round(sum(50e8 / x for x in finis[-365:]) / len(finis[-365:])), "a_perte": cles.get("a_perte"), "cout": cles.get("cout"), "envois": E[-60:]}
