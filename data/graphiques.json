@@ -1,0 +1,30 @@
+{
+ "vrai": {
+  "meilleur_trader": "Bollinger 50 : suit la sortie par le haut",
+  "note": 1.03,
+  "battent_garder": 26,
+  "equipe_auc": 0.631
+ },
+ "traders": 46,
+ "graphiques_salle": 500,
+ "graphiques_equipe": 60,
+ "date": "2026-12-28",
+ "des": {
+  "note_typique": 1.29,
+  "note_95": 1.67,
+  "faux_font_aussi_bien": 90,
+  "battent_garder": 2,
+  "equipe_typique": 0.501,
+  "equipe_95": 0.595,
+  "equipe_aussi_bien": 2
+ },
+ "blocs": {
+  "note_typique": 1.66,
+  "note_95": 2.37,
+  "faux_font_aussi_bien": 94,
+  "battent_garder": 23,
+  "equipe_typique": 0.471,
+  "equipe_95": 0.594,
+  "equipe_aussi_bien": 2
+ }
+}
