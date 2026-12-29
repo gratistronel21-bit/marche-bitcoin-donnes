@@ -1,44 +1,44 @@
 {
- "heure": "2026-12-29T22:00:00+00:00",
+ "heure": "2026-12-29T23:00:00+00:00",
  "donnees": {
   "coinbase_prix": {
-   "ask": "48003.25",
-   "bid": "48003.24",
-   "volume": "7535.94713955",
-   "trade_id": 1205717349,
-   "price": "48003.24",
-   "size": "0.00000002",
-   "time": "2026-12-29T22:39:54.161801887Z",
-   "rfq_volume": "78.947797"
+   "ask": "48125.08",
+   "bid": "48125.07",
+   "volume": "7221.04318521",
+   "trade_id": 1205733599,
+   "price": "48125.08",
+   "size": "0.00692303",
+   "time": "2026-12-29T23:10:33.577669163Z",
+   "rfq_volume": "79.582150"
   },
   "kraken": {
    "result": {
     "XXBTZUSD": {
      "a": [
-      "48000.00000",
-      "2",
-      "2.000"
+      "48124.50000",
+      "1",
+      "1.000"
      ],
      "b": [
-      "47999.90000",
+      "48124.40000",
       "1",
       "1.000"
      ],
      "c": [
-      "47999.90000",
-      "0.00330979"
+      "48124.10000",
+      "0.00006000"
      ],
      "v": [
-      "2681.83718730",
-      "3161.53281492"
+      "2714.72508027",
+      "3076.06310241"
      ],
      "p": [
-      "48336.06715",
-      "48423.26962"
+      "48332.99857",
+      "48411.19284"
      ],
      "t": [
-      120156,
-      128656
+      122159,
+      128143
      ],
      "l": [
       "47684.00000",
@@ -60,7 +60,7 @@
      "value": "12",
      "value_classification": "Extreme Fear",
      "timestamp": "1798502400",
-     "time_until_update": "4806"
+     "time_until_update": "2966"
     }
    ],
    "metadata": {
@@ -68,7 +68,7 @@
    }
   },
   "hashrate": {
-   "currentHashrate": 920785683828375300000,
+   "currentHashrate": 919507983508346600000,
    "currentDifficulty": 126670117964737.3
   },
   "coinmetrics": {
@@ -83,16 +83,16 @@
   },
   "deribit_options": {
    "contrats": 916,
-   "encours_calls": 180152.2,
-   "encours_puts": 142021.2,
-   "volume": 15315.8
+   "encours_calls": 180348.1,
+   "encours_puts": 142232.4,
+   "volume": 15529.1
   },
   "okx_financement": {
    "code": "0",
    "data": [
     {
      "formulaType": "withRate",
-     "fundingRate": "0.0000596441980491",
+     "fundingRate": "0.0000517302751937",
      "fundingTime": "1798588800000",
      "impactValue": "20000.0000000000000000",
      "instId": "BTC-USD-SWAP",
@@ -103,19 +103,19 @@
      "minFundingRate": "-0.00375",
      "nextFundingRate": "",
      "nextFundingTime": "1798617600000",
-     "premium": "-0.0004794753289096",
+     "premium": "-0.0005926380563038",
      "prevFundingTime": "1798560000000",
      "settFundingRate": "0.0000063048637098",
      "settState": "settled",
-     "ts": "1798583946572"
+     "ts": "1798585808739"
     }
    ],
    "msg": ""
   },
   "stablecoins": {
-   "total_usd": 280482507164,
-   "USDT": 169323491720,
-   "USDC": 69132988091
+   "total_usd": 280434504999,
+   "USDT": 169318406931,
+   "USDC": 69088772253
   },
   "mineurs_revenus": {
    "status": "ok",
@@ -126,12 +126,12 @@
    "values": []
   },
   "coinbase_carnet": {
-   "meilleur_achat": "48003.24",
-   "meilleure_vente": "48003.25",
-   "volume_achats_50": 11.5774,
-   "volume_ventes_50": 9.2424,
-   "nb_achats": 13121,
-   "nb_ventes": 26357
+   "meilleur_achat": "48126.25",
+   "meilleure_vente": "48126.26",
+   "volume_achats_50": 11.6332,
+   "volume_ventes_50": 5.4465,
+   "nb_achats": 13222,
+   "nb_ventes": 26319
   },
   "or": {
    "chart": {
@@ -145,41 +145,41 @@
        "fullExchangeName": "COMEX",
        "instrumentType": "FUTURE",
        "firstTradeDate": 967608000,
-       "regularMarketTime": 1798581598,
+       "regularMarketTime": 1798585234,
        "hasPrePostMarketData": false,
        "gmtoffset": -18000,
        "timezone": "EST",
        "exchangeTimezoneName": "America/New_York",
-       "regularMarketPrice": 3556.2,
-       "regularMarketChangePercent": -1.302,
-       "fulldayPrice": 3556.2,
-       "fulldayChange": -46.9,
-       "fulldayChangePercent": -1.302,
+       "regularMarketPrice": 3558.3,
+       "regularMarketChangePercent": -0.166,
+       "fulldayPrice": 3558.3,
+       "fulldayChange": -5.9,
+       "fulldayChangePercent": -0.166,
        "fiftyTwoWeekHigh": 5586.2,
        "fiftyTwoWeekLow": 3425.2,
-       "regularMarketDayHigh": 3637.7,
-       "regularMarketDayLow": 3550.2,
-       "regularMarketVolume": 99904,
+       "regularMarketDayHigh": 3560.0,
+       "regularMarketDayLow": 3556.9,
+       "regularMarketVolume": 77,
        "shortName": "Gold Feb 27",
        "chartPreviousClose": 3618.6,
        "priceHint": 2,
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "end": 1798520400,
          "start": 1798520400,
+         "end": 1798520400,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "end": 1798606740,
          "start": 1798520400,
+         "end": 1798606740,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "end": 1798606740,
          "start": 1798606740,
+         "end": 1798606740,
          "gmtoffset": -18000
         }
        },
@@ -208,35 +208,35 @@
       "indicators": {
        "quote": [
         {
-         "high": [
-          3642.199951171875,
-          3677.60009765625,
-          3659.89990234375,
-          3637.699951171875
+         "open": [
+          3616.10009765625,
+          3641.60009765625,
+          3659.699951171875,
+          3558.699951171875
          ],
          "low": [
           3581.60009765625,
           3621.39990234375,
           3594.10009765625,
-          3550.199951171875
-         ],
-         "open": [
-          3616.10009765625,
-          3641.60009765625,
-          3659.699951171875,
-          3609.199951171875
+          3556.89990234375
          ],
          "volume": [
           89293,
           65155,
           65155,
-          99904
+          77
          ],
          "close": [
           3618.60009765625,
           3646.699951171875,
           3603.10009765625,
-          3556.199951171875
+          3558.300048828125
+         ],
+         "high": [
+          3642.199951171875,
+          3677.60009765625,
+          3659.89990234375,
+          3560.0
          ]
         }
        ],
@@ -246,7 +246,7 @@
           3618.60009765625,
           3646.699951171875,
           3603.10009765625,
-          3556.199951171875
+          3558.300048828125
          ]
         }
        ]
@@ -268,20 +268,21 @@
        "fullExchangeName": "ICE Futures",
        "instrumentType": "INDEX",
        "firstTradeDate": 31813200,
-       "regularMarketTime": 1798583393,
+       "regularMarketTime": 1798585235,
        "hasPrePostMarketData": false,
        "gmtoffset": -18000,
        "timezone": "EST",
        "exchangeTimezoneName": "America/New_York",
-       "regularMarketPrice": 106.772,
-       "regularMarketChangePercent": 0.35,
-       "fulldayPrice": 106.772,
-       "fulldayChange": 0.372,
-       "fulldayChangePercent": 0.35,
+       "regularMarketPrice": 106.786,
+       "regularMarketChangePercent": 0.363,
+       "fulldayPrice": 106.786,
+       "fulldayChange": 0.386,
+       "fulldayChangePercent": 0.363,
        "fiftyTwoWeekHigh": 106.828,
        "fiftyTwoWeekLow": 95.55,
        "regularMarketDayHigh": 106.828,
        "regularMarketDayLow": 106.267,
+       "regularMarketVolume": 0,
        "longName": "US Dollar Index",
        "shortName": "ICE US Dollar Index - Index - C",
        "chartPreviousClose": 106.37,
@@ -289,20 +290,20 @@
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "start": 1798520400,
          "end": 1798520400,
+         "start": 1798520400,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "start": 1798520400,
          "end": 1798606740,
+         "start": 1798520400,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "start": 1798606740,
          "end": 1798606740,
+         "start": 1798606740,
          "gmtoffset": -18000
         }
        },
@@ -332,12 +333,26 @@
       "indicators": {
        "quote": [
         {
+         "volume": [
+          0,
+          0,
+          null,
+          0,
+          0
+         ],
+         "high": [
+          106.4800033569336,
+          106.36000061035156,
+          null,
+          106.4800033569336,
+          106.8280029296875
+         ],
          "close": [
           106.37000274658203,
           106.05999755859375,
           null,
           106.4000015258789,
-          106.77200317382812
+          106.78600311279297
          ],
          "open": [
           106.12999725341797,
@@ -346,26 +361,12 @@
           106.1500015258789,
           106.35900115966797
          ],
-         "volume": [
-          0,
-          0,
-          null,
-          0,
-          0
-         ],
          "low": [
           105.97000122070312,
           105.97000122070312,
           null,
           106.05999755859375,
           106.26699829101562
-         ],
-         "high": [
-          106.4800033569336,
-          106.36000061035156,
-          null,
-          106.4800033569336,
-          106.8280029296875
          ]
         }
        ],
@@ -376,7 +377,7 @@
           106.05999755859375,
           null,
           106.4000015258789,
-          106.77200317382812
+          106.78600311279297
          ]
         }
        ]
@@ -463,19 +464,19 @@
       "indicators": {
        "quote": [
         {
+         "high": [
+          24793.599609375,
+          25039.2890625,
+          25258.41015625,
+          25107.080078125,
+          25114.6484375
+         ],
          "low": [
           24559.44921875,
           24659.30078125,
           25108.720703125,
           24879.400390625,
           24882.173828125
-         ],
-         "close": [
-          24745.98046875,
-          25028.9609375,
-          25187.150390625,
-          25090.630859375,
-          24936.33203125
          ],
          "volume": [
           7923070000,
@@ -484,19 +485,19 @@
           7950300000,
           6649702000
          ],
+         "close": [
+          24745.98046875,
+          25028.9609375,
+          25187.150390625,
+          25090.630859375,
+          24936.33203125
+         ],
          "open": [
           24737.41015625,
           24721.830078125,
           25111.05078125,
           25031.8203125,
           25056.5390625
-         ],
-         "high": [
-          24793.599609375,
-          25039.2890625,
-          25258.41015625,
-          25107.080078125,
-          25114.6484375
          ]
         }
        ],
@@ -518,114 +519,146 @@
    }
   },
   "mempool_frais": {
-   "fastestFee": 2,
+   "fastestFee": 3,
    "halfHourFee": 1,
    "hourFee": 1,
    "economyFee": 1,
    "minimumFee": 1
   },
   "mempool_ajustement_difficulte": {
-   "progressPercent": 21.081349206349206,
-   "difficultyChange": 10.90249025574983,
-   "estimatedRetargetDate": 1799446463781,
-   "remainingBlocks": 1591,
-   "remainingTime": 862466781,
+   "progressPercent": 21.180555555555554,
+   "difficultyChange": 10.496481262174061,
+   "estimatedRetargetDate": 1799450383887,
+   "remainingBlocks": 1589,
+   "remainingTime": 864547887,
    "previousRetarget": -5.9446802082045735,
    "previousTime": 1798348127,
    "nextRetargetHeight": 983808,
-   "timeAvg": 554988,
-   "adjustedTimeAvg": 542091,
+   "timeAvg": 556695,
+   "adjustedTimeAvg": 544083,
    "timeOffset": 0,
-   "expectedBlocks": 393.1166666666667
+   "expectedBlocks": 396.1816666666667
   },
   "mempool_file_attente": {
-   "count": 177067,
-   "vsize": 50729866,
-   "total_fee": 9008823,
+   "count": 177500,
+   "vsize": 50741079,
+   "total_fee": 11320234,
    "fee_histogram": [
     [
-     4.2557077,
-     50256
+     5.266055,
+     50073
     ],
     [
-     3.5172124,
-     50382
+     4.5662103,
+     53337
     ],
     [
-     2.65,
-     50007
+     3.3428571,
+     50159
     ],
     [
-     2.3,
-     52411
+     3.0524018,
+     50795
     ],
     [
-     2.0204725,
-     60852
+     3.009476,
+     51040
     ],
     [
-     2.0058234,
-     96133
+     2.456,
+     64933
     ],
     [
-     1.3785714,
-     52157
+     2.2065217,
+     50026
     ],
     [
-     1.2055838,
-     50684
+     2.018018,
+     50911
+    ],
+    [
+     2.0083334,
+     50091
+    ],
+    [
+     2.0068765,
+     64243
+    ],
+    [
+     1.76,
+     52228
+    ],
+    [
+     1.497844,
+     53569
+    ],
+    [
+     1.3193717,
+     58763
+    ],
+    [
+     1.2097902,
+     51269
+    ],
+    [
+     1.2056738,
+     51566
+    ],
+    [
+     1.1002427,
+     51638
     ],
     [
      1.0091743,
-     64688
+     50846
     ],
     [
-     1.0070922,
-     51558
+     1.004999,
+     68711
     ],
     [
-     1.0001129,
-     111863
+     1.0002441,
+     50177
     ],
     [
-     1.0,
-     53794
+     0.656,
+     50730
     ],
     [
-     0.536,
-     59391
+     0.456,
+     65155
     ],
     [
-     0.376,
-     62468
+     0.30935252,
+     50223
     ],
     [
-     0.35171464,
-     187401
+     0.248,
+     58581
     ],
     [
-     0.29000932,
-     104562
-    ],
-    [
-     0.216,
-     51528
+     0.208,
+     54697
     ],
     [
      0.20000899,
-     67556
+     54811
     ],
     [
-     0.19212925,
-     53170
+     0.19716981,
+     50088
     ],
     [
-     0.18187462,
-     61540
+     0.184,
+     55088
+    ],
+    [
+     0.18001541,
+     78209
     ],
     [
      0.18001175,
-     138752
+     98688
     ],
     [
      0.18001157,
@@ -809,19 +842,15 @@
     ],
     [
      0.17591089,
-     50629
-    ],
-    [
-     0.17322835,
-     134034
+     50279
     ],
     [
      0.17266187,
-     108698
+     136119
     ],
     [
      0.168,
-     4275528
+     4286840
     ],
     [
      0.16788322,
@@ -869,7 +898,7 @@
     ],
     [
      0.136,
-     2012302
+     2012159
     ],
     [
      0.13214068,
@@ -957,7 +986,7 @@
     ],
     [
      0.112,
-     574521
+     574146
     ],
     [
      0.110034205,
@@ -965,7 +994,7 @@
     ],
     [
      0.10642378,
-     50892
+     51013
     ],
     [
      0.10531859,
@@ -973,7 +1002,7 @@
     ],
     [
      0.10483871,
-     133289
+     133441
     ],
     [
      0.104,
@@ -1001,7 +1030,7 @@
     ],
     [
      0.10106383,
-     2002102
+     2005110
     ],
     [
      0.10094266,
@@ -1193,12 +1222,22 @@
     ],
     [
      0.0,
-     9028
+     3637
     ]
    ]
   },
-  "mempool_hauteur_bloc": 982217,
+  "mempool_hauteur_bloc": 982219,
   "blocs_volume": [
+   {
+    "hauteur": 982219,
+    "heure": 1798584613,
+    "btc_deplaces": 3185.7
+   },
+   {
+    "hauteur": 982218,
+    "heure": 1798584119,
+    "btc_deplaces": 9480.4
+   },
    {
     "hauteur": 982217,
     "heure": 1798583478,
@@ -1263,16 +1302,6 @@
     "hauteur": 982205,
     "heure": 1798571999,
     "btc_deplaces": 5687.1
-   },
-   {
-    "hauteur": 982204,
-    "heure": 1798571901,
-    "btc_deplaces": 3403.1
-   },
-   {
-    "hauteur": 982203,
-    "heure": 1798571811,
-    "btc_deplaces": 7920.3
    }
   ],
   "petrole": {
@@ -1287,21 +1316,21 @@
        "fullExchangeName": "NY Mercantile",
        "instrumentType": "FUTURE",
        "firstTradeDate": 967003200,
-       "regularMarketTime": 1798581597,
+       "regularMarketTime": 1798585237,
        "hasPrePostMarketData": false,
        "gmtoffset": -18000,
        "timezone": "EST",
        "exchangeTimezoneName": "America/New_York",
-       "regularMarketPrice": 78.75,
-       "regularMarketChangePercent": -1.427,
-       "fulldayPrice": 78.75,
-       "fulldayChange": -1.14,
-       "fulldayChangePercent": -1.427,
+       "regularMarketPrice": 78.79,
+       "regularMarketChangePercent": -0.177,
+       "fulldayPrice": 78.79,
+       "fulldayChange": -0.14,
+       "fulldayChangePercent": -0.177,
        "fiftyTwoWeekHigh": 119.48,
        "fiftyTwoWeekLow": 55.76,
-       "regularMarketDayHigh": 81.18,
-       "regularMarketDayLow": 78.66,
-       "regularMarketVolume": 128297,
+       "regularMarketDayHigh": 78.85,
+       "regularMarketDayLow": 78.77,
+       "regularMarketVolume": 83,
        "shortName": "Crude Oil Feb 27",
        "chartPreviousClose": 81.29,
        "priceHint": 2,
@@ -1350,35 +1379,35 @@
       "indicators": {
        "quote": [
         {
-         "high": [
-          84.48999786376953,
-          81.43000030517578,
-          82.18000030517578,
-          81.18000030517578
-         ],
-         "low": [
-          80.62999725341797,
-          80.23999786376953,
-          79.3499984741211,
-          78.66000366210938
-         ],
          "close": [
           81.29000091552734,
           80.93000030517578,
           79.88999938964844,
-          78.75
+          78.79000091552734
+         ],
+         "high": [
+          84.48999786376953,
+          81.43000030517578,
+          82.18000030517578,
+          78.8499984741211
          ],
          "open": [
           84.37999725341797,
           81.18000030517578,
           80.93000030517578,
-          80.12000274658203
+          78.7699966430664
+         ],
+         "low": [
+          80.62999725341797,
+          80.23999786376953,
+          79.3499984741211,
+          78.7699966430664
          ],
          "volume": [
           190959,
           100843,
           100843,
-          128297
+          83
          ]
         }
        ],
@@ -1388,7 +1417,7 @@
           81.29000091552734,
           80.93000030517578,
           79.88999938964844,
-          78.75
+          78.79000091552734
          ]
         }
        ]
