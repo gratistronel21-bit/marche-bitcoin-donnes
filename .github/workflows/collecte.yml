@@ -29,6 +29,14 @@ jobs:
       - run: python scripts/signal_app.py
         if: steps.garde.outputs.faire == 'oui'
         continue-on-error: true
+      - run: pip install numpy
+        if: steps.garde.outputs.faire == 'oui'
+      - run: python scripts/atelier.py
+        if: steps.garde.outputs.faire == 'oui'
+        continue-on-error: true
+      - run: python scripts/terminal.py
+        if: steps.garde.outputs.faire == 'oui'
+        continue-on-error: true
       - name: Enregistrer les données
         if: steps.garde.outputs.faire == 'oui'
         run: |

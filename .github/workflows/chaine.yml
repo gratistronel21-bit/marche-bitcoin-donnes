@@ -25,6 +25,12 @@ jobs:
         continue-on-error: true
       - run: python scripts/signal_app.py
         continue-on-error: true
+      - run: pip install numpy
+        continue-on-error: true
+      - run: python scripts/atelier.py
+        continue-on-error: true
+      - run: python scripts/terminal.py
+        continue-on-error: true
       - name: Enregistrer les données
         continue-on-error: true
         run: |
