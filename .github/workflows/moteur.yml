@@ -17,13 +17,16 @@ jobs:
           python-version: '3.12'
       - run: pip install pandas numpy
       - run: python scripts/moteur.py
+      - name: Détecteur de chance
+        run: python scripts/detecteur.py
+        continue-on-error: true
       - run: python scripts/gros.py
         continue-on-error: true
       - name: Enregistrer le calcul
         run: |
           git config user.name 'collecte-bot'
           git config user.email 'collecte-bot@users.noreply.github.com'
-          git add data/moteur.json data/journal.json data/gros.json data/gros_base.json
+          git add data/moteur.json data/journal.json data/gros.json data/gros_base.json data/hasard.json
           git diff --cached --quiet || git commit -m 'Calcul du moteur'
           git pull --rebase
           git push
