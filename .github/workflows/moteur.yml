@@ -25,13 +25,16 @@ jobs:
       - name: Salle des jugements
         run: python scripts/salle.py
         continue-on-error: true
+      - name: Prévisions depuis le début
+        run: python scripts/previsions.py
+        continue-on-error: true
       - run: python scripts/gros.py
         continue-on-error: true
       - name: Enregistrer le calcul
         run: |
           git config user.name 'collecte-bot'
           git config user.email 'collecte-bot@users.noreply.github.com'
-          git add data/moteur.json data/journal.json data/gros.json data/gros_base.json data/hasard.json data/salle.json
+          git add data/moteur.json data/journal.json data/gros.json data/gros_base.json data/hasard.json data/salle.json data/previsions.json data/previsions_journal.json
           git diff --cached --quiet || git commit -m 'Calcul du moteur'
           git pull --rebase
           git push
