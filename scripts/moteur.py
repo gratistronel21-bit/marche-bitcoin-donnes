@@ -294,6 +294,15 @@ def signaux(p):
     return R
 
 
+def risque(p):
+    """Pire mois à prévoir : 10 000 mois de 30 jours rejoués par blocs de 10 jours tirés des 2 dernières années."""
+    r = p.pct_change().dropna().values[-730:]
+    idx = (np.random.default_rng(0).integers(0, len(r), (10000, 3))[:, :, None] + np.arange(10)).reshape(10000, 30) % len(r)
+    f = np.prod(1 + r[idx], axis=1) - 1
+    q5 = np.quantile(f, .05)
+    return {"un_sur_20": round(100 * float(q5)), "moyenne_pire": round(100 * float(f[f <= q5].mean())), "un_sur_100": round(100 * float(np.quantile(f, .01)))}
+
+
 def journal(sortie):
     """Un avis par jour, écrit avant de connaître la suite. Noté 90 jours plus tard."""
     try:
@@ -338,6 +347,7 @@ def main():
     sortie["histoire"] = histoire(D, p)
     sortie["cles"] = deux_cles(D, p)
     sortie["signaux"] = signaux(p)
+    sortie["risque"] = risque(p)
     J = journal(sortie)
     for x in J:  # note les avis vieux de 90 jours
         fin = pd.Timestamp(x["date"]) + pd.Timedelta(days=90)
