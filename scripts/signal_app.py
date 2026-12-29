@@ -80,7 +80,7 @@ def main():
     allume = cles.get("fois", [])
     if allume and (maintenant.date() - dt.date.fromisoformat(allume[-1]["date"])).days <= 3:
         ajouter("cles", "achat", "fort", f"Signal fort d'achat : les deux clés, à {nb(prix)} $",
-                "La peur a vidé le marché et l'argent revient. Depuis 2011 : plus haut un an après, cinq fois sur cinq.", prix, 180)
+                "La peur a vidé le marché et l'argent revient. Depuis 2011 : plus haut un an après, cinq fois sur cinq. Pas prouvé : le hasard fait souvent aussi bien.", prix, 180)
     if cles.get("a_perte"):
         ajouter("perte", "achat", "bon", f"Zone à satoshis : Bitcoin à {nb(prix)} $",
                 f"Le détenteur moyen est à perte (coût moyen {nb(cles['cout'])} $). Acheter seulement dans ces moments a donné 28 % plus de sats qu'acheter chaque semaine depuis 2018, mais 20 % de moins de 2014 à 2017.", prix, 30)
