@@ -160,16 +160,29 @@ def bilan(S, futur, h):
             "debut": str(z.index[0].date()), "fin": str(z.index[-1].date())}
 
 
-def argent(S, p, debut, frais=0.01):
-    """100 $ : dans le marché seulement quand l'avis de la veille est favorable, 1 % de frais par mouvement."""
+def position_calme(S, p):
+    """Entre quand l'avis est favorable, sort quand il passe sous zéro, et reste dehors sous la moyenne de 200 jours.
+    Écrite avant le test du 29 déc. 2026, pour réduire les allers-retours et leurs frais."""
+    dedans, out = False, []
+    for s in S.reindex(p.index):
+        if s == s:
+            dedans = s > SEUIL if not dedans else s >= 0
+        out.append(dedans)
+    haut = (p > p.rolling(200).mean()).shift(1, fill_value=False)
+    return pd.Series(out, p.index).astype(float) * haut
+
+
+def argent(position, p, debut, frais=0.01):
+    """100 $ placés selon la position de la veille, 1 % de frais par mouvement."""
     r = p.pct_change()
-    pos = (S.reindex(p.index) > SEUIL).astype(float).shift(1).fillna(0)[debut:]
+    pos = position.shift(1).fillna(0)[debut:]
     r = r[debut:]
     suivre = (1 + pos * r - pos.diff().abs().fillna(pos.iloc[0]) * frais).cumprod()
     garder = (1 + r).cumprod()
     chute = lambda e: round(100 * float((e / e.cummax()).min() - 1))
     return {"debut": str(r.index[0].date()), "suivre": round(100 * float(suivre.iloc[-1])), "garder": round(100 * float(garder.iloc[-1])),
-            "chute_suivre": chute(suivre), "chute_garder": chute(garder), "investi": round(100 * float(pos.mean()))}
+            "chute_suivre": chute(suivre), "chute_garder": chute(garder), "investi": round(100 * float(pos.mean())),
+            "mouvements": int(pos.diff().abs().fillna(pos.iloc[0]).sum())}
 
 
 def zones_cycle(D, p):
@@ -310,7 +323,9 @@ def main():
         s = S.dropna()
         sortie["horizons"][str(h)] = {"score": round(float(s.iloc[-1]), 2), "zone": zone(s.iloc[-1]), "votes": choix, **bilan(S, futur, h)}
         if h == 90:
-            sortie["argent"] = [argent(S, p, "2016-01-01"), argent(S, p, "2022-01-01")]
+            vif, calme = (S.reindex(p.index) > SEUIL).astype(float), position_calme(S, p)
+            sortie["argent"] = [argent(vif, p, d) for d in ("2016-01-01", "2022-01-01")]
+            sortie["calme"] = {"dedans": bool(calme.iloc[-1]), "essais": [argent(calme, p, d) for d in ("2016-01-01", "2022-01-01")]}
             hebdo = pd.DataFrame({"p": p, "s": S}).loc["2016":].dropna().iloc[::-7][::-1]
             sortie["historique"] = [[str(i.date()), round(float(a)), round(float(b), 2)] for i, a, b in hebdo.itertuples()]
     m50, m200 = p.rolling(50).mean().iloc[-1], p.rolling(200).mean().iloc[-1]
