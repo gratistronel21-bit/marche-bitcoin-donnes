@@ -1,44 +1,44 @@
 {
- "heure": "2026-12-31T10:00:00+00:00",
+ "heure": "2026-12-31T11:00:00+00:00",
  "donnees": {
   "coinbase_prix": {
-   "ask": "50739.76",
-   "bid": "50739.75",
-   "volume": "16375.80353613",
-   "trade_id": 1207422849,
-   "price": "50739.76",
-   "size": "0.00000059",
-   "time": "2026-12-31T10:29:46.363904804Z",
-   "rfq_volume": "302.369674"
+   "ask": "50790.6",
+   "bid": "50790.59",
+   "volume": "16152.22556899",
+   "trade_id": 1207447876,
+   "price": "50790.59",
+   "size": "0.00014869",
+   "time": "2026-12-31T11:00:45.840618377Z",
+   "rfq_volume": "302.838729"
   },
   "kraken": {
    "result": {
     "XXBTZUSD": {
      "a": [
-      "50745.90000",
-      "2",
-      "2.000"
+      "50815.30000",
+      "3",
+      "3.000"
      ],
      "b": [
-      "50745.80000",
+      "50815.20000",
       "1",
       "1.000"
      ],
      "c": [
-      "50745.90000",
-      "0.00102578"
+      "50815.30000",
+      "0.00002004"
      ],
      "v": [
-      "3415.94642252",
-      "7038.17630380"
+      "3531.38137721",
+      "7124.36644441"
      ],
      "p": [
-      "50960.18303",
-      "49974.85068"
+      "50956.69942",
+      "49994.40959"
      ],
      "t": [
-      76345,
-      170621
+      80082,
+      172162
      ],
      "l": [
       "49901.10000",
@@ -60,7 +60,7 @@
      "value": "19",
      "value_classification": "Extreme Fear",
      "timestamp": "1798675200",
-     "time_until_update": "48613"
+     "time_until_update": "46753"
     }
    ],
    "metadata": {
@@ -68,7 +68,7 @@
    }
   },
   "hashrate": {
-   "currentHashrate": 924581935590277900000,
+   "currentHashrate": 922889482397229800000,
    "currentDifficulty": 126670117964737.3
   },
   "coinmetrics": {
@@ -83,9 +83,9 @@
   },
   "deribit_options": {
    "contrats": 966,
-   "encours_calls": 182942.8,
-   "encours_puts": 146260.1,
-   "volume": 30924.7
+   "encours_calls": 182992.0,
+   "encours_puts": 146323.4,
+   "volume": 31062.3
   },
   "okx_financement": {
    "code": "0",
@@ -103,11 +103,11 @@
      "minFundingRate": "-0.00375",
      "nextFundingRate": "",
      "nextFundingTime": "1798761600000",
-     "premium": "-0.0003532567418555",
+     "premium": "-0.0002164187032978",
      "prevFundingTime": "1798704000000",
      "settFundingRate": "0.0001000000000000",
      "settState": "settled",
-     "ts": "1798712968598"
+     "ts": "1798714811337"
     }
    ],
    "msg": ""
@@ -117,21 +117,13 @@
    "USDT": 169283646213,
    "USDC": 68882531213
   },
-  "mineurs_revenus": {
-   "status": "ok",
-   "name": "Miners Revenue",
-   "unit": "USD",
-   "period": "day",
-   "description": "Total value of coinbase block rewards and transaction fees paid to miners.",
-   "values": []
-  },
   "coinbase_carnet": {
-   "meilleur_achat": "50729.52",
-   "meilleure_vente": "50729.53",
-   "volume_achats_50": 7.9356,
-   "volume_ventes_50": 4.8889,
-   "nb_achats": 14235,
-   "nb_ventes": 25069
+   "meilleur_achat": "50805.91",
+   "meilleure_vente": "50805.92",
+   "volume_achats_50": 6.7341,
+   "volume_ventes_50": 4.1052,
+   "nb_achats": 14206,
+   "nb_ventes": 25144
   },
   "or": {
    "chart": {
@@ -160,20 +152,20 @@
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "start": 1798693200,
          "end": 1798693200,
+         "start": 1798693200,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "start": 1798693200,
          "end": 1798779540,
+         "start": 1798693200,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "start": 1798779540,
          "end": 1798779540,
+         "start": 1798779540,
          "gmtoffset": -18000
         }
        },
@@ -216,21 +208,20 @@
        "fullExchangeName": "ICE Futures",
        "instrumentType": "INDEX",
        "firstTradeDate": 31813200,
-       "regularMarketTime": 1798712405,
+       "regularMarketTime": 1798714277,
        "hasPrePostMarketData": false,
        "gmtoffset": -18000,
        "timezone": "EST",
        "exchangeTimezoneName": "America/New_York",
-       "regularMarketPrice": 106.99,
-       "regularMarketChangePercent": -0.009,
-       "fulldayPrice": 106.99,
-       "fulldayChange": -0.01,
-       "fulldayChangePercent": -0.009,
+       "regularMarketPrice": 107.028,
+       "regularMarketChangePercent": 0.026,
+       "fulldayPrice": 107.028,
+       "fulldayChange": 0.028,
+       "fulldayChangePercent": 0.026,
        "fiftyTwoWeekHigh": 107.323,
        "fiftyTwoWeekLow": 95.55,
        "regularMarketDayHigh": 107.323,
        "regularMarketDayLow": 106.889,
-       "regularMarketVolume": 0,
        "longName": "US Dollar Index",
        "shortName": "ICE US Dollar Index - Index - C",
        "chartPreviousClose": 106.4,
@@ -238,20 +229,20 @@
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "end": 1798693200,
          "start": 1798693200,
+         "end": 1798693200,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "end": 1798779540,
          "start": 1798693200,
+         "end": 1798779540,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "end": 1798779540,
          "start": 1798779540,
+         "end": 1798779540,
          "gmtoffset": -18000
         }
        },
@@ -280,11 +271,11 @@
       "indicators": {
        "quote": [
         {
-         "volume": [
-          0,
-          0,
-          0,
-          0
+         "low": [
+          106.05999755859375,
+          106.2699966430664,
+          106.69999694824219,
+          106.88899993896484
          ],
          "open": [
           106.1500015258789,
@@ -292,23 +283,23 @@
           106.7699966430664,
           106.95099639892578
          ],
-         "low": [
-          106.05999755859375,
-          106.2699966430664,
-          106.69999694824219,
-          106.88899993896484
-         ],
-         "close": [
-          106.4000015258789,
-          106.80999755859375,
-          107.0,
-          106.98999786376953
+         "volume": [
+          0,
+          0,
+          0,
+          0
          ],
          "high": [
           106.4800033569336,
           106.83000183105469,
           107.0199966430664,
           107.322998046875
+         ],
+         "close": [
+          106.4000015258789,
+          106.80999755859375,
+          107.0,
+          107.02799987792969
          ]
         }
        ],
@@ -318,7 +309,7 @@
           106.4000015258789,
           106.80999755859375,
           107.0,
-          106.98999786376953
+          107.02799987792969
          ]
         }
        ]
@@ -362,20 +353,20 @@
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "end": 1798727400,
          "start": 1798707600,
+         "end": 1798727400,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "end": 1798750800,
          "start": 1798727400,
+         "end": 1798750800,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "end": 1798765200,
          "start": 1798750800,
+         "end": 1798765200,
          "gmtoffset": -18000
         }
        },
@@ -412,20 +403,6 @@
           25056.5390625,
           24973.01953125
          ],
-         "volume": [
-          7235620000,
-          6351610000,
-          7950300000,
-          7437440000,
-          7900280000
-         ],
-         "low": [
-          24659.30078125,
-          25108.720703125,
-          24879.400390625,
-          24882.169921875,
-          24565.919921875
-         ],
          "high": [
           25039.2890625,
           25258.41015625,
@@ -439,6 +416,20 @@
           25090.630859375,
           24936.330078125,
           24729.8203125
+         ],
+         "volume": [
+          7235620000,
+          6351610000,
+          7950300000,
+          7437440000,
+          7900280000
+         ],
+         "low": [
+          24659.30078125,
+          25108.720703125,
+          24879.400390625,
+          24882.169921875,
+          24565.919921875
          ]
         }
        ],
@@ -460,110 +451,86 @@
    }
   },
   "mempool_frais": {
-   "fastestFee": 2,
+   "fastestFee": 1,
    "halfHourFee": 1,
    "hourFee": 1,
    "economyFee": 1,
    "minimumFee": 1
   },
   "mempool_ajustement_difficulte": {
-   "progressPercent": 31.547619047619047,
-   "difficultyChange": 4.747053132682333,
-   "estimatedRetargetDate": 1799504724420,
-   "remainingBlocks": 1380,
-   "remainingTime": 791718420,
+   "progressPercent": 31.746031746031743,
+   "difficultyChange": 4.866789729271348,
+   "estimatedRetargetDate": 1799503392048,
+   "remainingBlocks": 1376,
+   "remainingTime": 788514048,
    "previousRetarget": -5.9446802082045735,
    "previousTime": 1798348127,
    "nextRetargetHeight": 983808,
-   "timeAvg": 573709,
-   "adjustedTimeAvg": 573709,
+   "timeAvg": 573048,
+   "adjustedTimeAvg": 573048,
    "timeOffset": 0,
-   "expectedBlocks": 608.1316666666667
+   "expectedBlocks": 611.2516666666667
   },
   "mempool_file_attente": {
-   "count": 184148,
-   "vsize": 47504392,
-   "total_fee": 7794242,
+   "count": 180780,
+   "vsize": 46967637,
+   "total_fee": 6886744,
    "fee_histogram": [
     [
-     5.0164976,
-     67439
+     3.2285714,
+     50012
     ],
     [
-     3.848,
-     55079
+     2.1014645,
+     58742
     ],
     [
-     3.0162358,
-     50461
+     2.0068085,
+     78520
     ],
     [
-     2.3204763,
-     58724
+     1.2067227,
+     50471
     ],
     [
-     2.0142858,
-     60404
+     1.0095549,
+     57389
     ],
     [
-     1.9928316,
-     50014
+     1.0,
+     52331
     ],
     [
-     1.3496504,
-     50977
+     0.52,
+     51004
     ],
     [
-     1.2071428,
-     52058
+     0.376,
+     73577
     ],
     [
-     1.070122,
-     50266
-    ],
-    [
-     1.0072464,
-     50412
-    ],
-    [
-     1.0019037,
-     50815
-    ],
-    [
-     0.536,
-     68744
-    ],
-    [
-     0.456,
-     53378
-    ],
-    [
-     0.304,
-     77579
+     0.3000968,
+     50133
     ],
     [
      0.256,
-     68788
+     54428
     ],
     [
      0.19424461,
-     113487
+     50501
     ],
     [
      0.192,
-     317388
-    ],
-    [
-     0.18532246,
-     50044
+     289388
     ],
     [
      0.184,
-     578000
+     471997
     ],
     [
      0.176,
-     862120
+     879104
     ],
     [
      0.168,
@@ -703,11 +670,11 @@
     ],
     [
      0.11258278,
-     52401
+     52525
     ],
     [
      0.112,
-     549521
+     549396
     ],
     [
      0.110034205,
@@ -723,11 +690,11 @@
     ],
     [
      0.10483871,
-     142193
+     142345
     ],
     [
      0.104,
-     3331818
+     3330943
     ],
     [
      0.1037037,
@@ -738,12 +705,8 @@
      50139
     ],
     [
-     0.10236221,
-     58150
-    ],
-    [
      0.10218978,
-     144337
+     187247
     ],
     [
      0.101720236,
@@ -755,7 +718,7 @@
     ],
     [
      0.10106383,
-     2000828
+     1999324
     ],
     [
      0.10094266,
@@ -763,7 +726,7 @@
     ],
     [
      0.100903265,
-     56928
+     57037
     ],
     [
      0.10087711,
@@ -947,12 +910,32 @@
     ],
     [
      0.0,
-     5154
+     4338
     ]
    ]
   },
-  "mempool_hauteur_bloc": 982428,
+  "mempool_hauteur_bloc": 982432,
   "blocs_volume": [
+   {
+    "hauteur": 982432,
+    "heure": 1798714700,
+    "btc_deplaces": 1525.5
+   },
+   {
+    "hauteur": 982431,
+    "heure": 1798714621,
+    "btc_deplaces": 7904.4
+   },
+   {
+    "hauteur": 982430,
+    "heure": 1798714222,
+    "btc_deplaces": 6450.6
+   },
+   {
+    "hauteur": 982429,
+    "heure": 1798714025,
+    "btc_deplaces": 48204.3
+   },
    {
     "hauteur": 982428,
     "heure": 1798712455,
@@ -1007,26 +990,6 @@
     "hauteur": 982418,
     "heure": 1798708085,
     "btc_deplaces": 472.5
-   },
-   {
-    "hauteur": 982417,
-    "heure": 1798708058,
-    "btc_deplaces": 2206.2
-   },
-   {
-    "hauteur": 982416,
-    "heure": 1798707823,
-    "btc_deplaces": 4943.7
-   },
-   {
-    "hauteur": 982415,
-    "heure": 1798707501,
-    "btc_deplaces": 12023.7
-   },
-   {
-    "hauteur": 982414,
-    "heure": 1798707149,
-    "btc_deplaces": 34741.4
    }
   ],
   "petrole": {
@@ -1056,20 +1019,20 @@
        "currentTradingPeriod": {
         "pre": {
          "timezone": "EST",
-         "end": 1798693200,
          "start": 1798693200,
+         "end": 1798693200,
          "gmtoffset": -18000
         },
         "regular": {
          "timezone": "EST",
-         "end": 1798779540,
          "start": 1798693200,
+         "end": 1798779540,
          "gmtoffset": -18000
         },
         "post": {
          "timezone": "EST",
-         "end": 1798779540,
          "start": 1798779540,
+         "end": 1798779540,
          "gmtoffset": -18000
         }
        },
@@ -1101,5 +1064,10 @@
    }
   }
  },
- "erreurs": []
+ "erreurs": [
+  {
+   "source": "mineurs_revenus",
+   "erreur": "The read operation timed out"
+  }
+ ]
 }
