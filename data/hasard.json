@@ -2,11 +2,11 @@
  "essais": 3000,
  "auc": 0.6903,
  "favorable": 0.7967,
- "faux_median": 0.5074,
+ "faux_median": 0.5081,
  "faux_95": 0.6239,
- "faux_max": 0.706,
- "p_auc": 0.0033,
- "p_favorable": 0.027,
- "maj": "2026-12-30T20:54+00:00",
+ "faux_max": 0.7061,
+ "p_auc": 0.0037,
+ "p_favorable": 0.0263,
+ "maj": "2026-12-31T09:39+00:00",
  "auc_python": 0.69
 }

@@ -25,5 +25,14 @@
 "chance": 47,
 "cycle": 9,
 "etat_cycle": "creux"
+},
+{
+"date": "2026-12-30",
+"prix": 49853.65,
+"score": -0.35,
+"zone": "moins",
+"chance": 47,
+"cycle": 5,
+"etat_cycle": "creux"
 }
 ]
