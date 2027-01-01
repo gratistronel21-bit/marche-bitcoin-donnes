@@ -25,8 +25,16 @@ jobs:
         continue-on-error: true
       - run: python scripts/signal_app.py
         continue-on-error: true
-      - run: pip install numpy
+      - run: python scripts/finance.py
         continue-on-error: true
+      - run: pip install numpy pandas
+        continue-on-error: true
+      - name: Moteur, salle et prévisions, une fois par heure
+        continue-on-error: true
+        run: |
+          age=$(python3 -c "import json,datetime as d;print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open('data/moteur.json'))['maj'])).total_seconds()//60))" || echo 999)
+          echo "moteur : $age minutes"
+          if [ "$age" -ge 45 ]; then python scripts/moteur.py; python scripts/salle.py || true; python scripts/previsions.py; fi
       - run: python scripts/atelier.py
         continue-on-error: true
       - run: python scripts/terminal.py
@@ -38,7 +46,7 @@ jobs:
           git config user.email 'collecte-bot@users.noreply.github.com'
           git add data
           git diff --cached --quiet || git commit -m 'Relevé de la chaîne' -m 'Claude-Session: https://claude.ai/code/session_01VakbQpbnUN9eFC6dfxbKfH'
-          git pull --rebase
+          git pull --rebase -X theirs
           git push
       - name: Envoyer les alertes
         continue-on-error: true

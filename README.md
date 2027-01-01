@@ -11,6 +11,7 @@ Page : https://gratistronel21-bit.github.io/marche-bitcoin-donnes/
 - `terminal.html` : le terminal en direct, un mur de petites TV (chacune s'ouvre seule : `terminal.html#prix`, `#agents`, `#cerveau`, etc.).
 - `scripts/previsions.py` : chaque jour, prévisions tirées de tout l'historique depuis 2010, écrites d'avance puis notées.
 - `scripts/atelier.py` : à chaque passage, invente et teste des règles, garde la banque « à ne pas refaire », met les meilleures en stage de 90 jours en faux argent.
+- `scripts/finance.py` : à chaque passage, or, pétrole, bourse, dollar, taux, peur, paris, annonces économiques et nouvelles ; chaque chiffre garde l'heure de sa source.
 - `scripts/terminal.py` : trois comptes en faux argent.
 - `index.html` : la page qui affiche tout.
 
