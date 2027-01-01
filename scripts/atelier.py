@@ -203,8 +203,10 @@ def main():
     for c in neufs:
         T["banque"][c] = noter(D, c, A0, B0)["note"]
 
-    # 3 : vérifier seulement les 3 meilleures jamais vérifiées
-    vues = set(T["refuses"]) | set(T["stages"]) | {T["championne"]}
+    # 3 : vérifier seulement les 3 meilleures jamais vérifiées. Une bonne règle sans place attend son tour, elle n'est pas refusée.
+    A = set(T.get("attente", [])) | {c for c, v in T["refuses"].items() if v == "plus de place en stage"}
+    T["refuses"] = {c: v for c, v in T["refuses"].items() if c not in A}
+    vues = set(T["refuses"]) | set(T["stages"]) | {T["championne"]} | A
     champ = {"A": noter(D, T["championne"], A0, B0), "B": noter(D, T["championne"], B0, FIN)}
     for c in [c for c in sorted(T["banque"], key=T["banque"].get, reverse=True) if c not in vues][:3]:
         T["verifies"] += 1
@@ -213,12 +215,11 @@ def main():
         solide = sum(x > garder["A"]["note"] and y > garder["B"]["note"] for x, y in v)
         raison = ("ne bat pas « garder » depuis 2022" if b["note"] <= garder["B"]["note"] else "chute trop fort" if b["chute"] < garder["B"]["chute"] else
                   "ses réglages voisins ne tiennent pas" if solide < .75 * len(v) else "ne bat pas la championne depuis 2022" if b["note"] <= champ["B"]["note"] else "")
-        if raison or len(T["stages"]) >= STAGES:
-            T["refuses"][c] = raison or "plus de place en stage"
+        if raison:
+            T["refuses"][c] = raison
             dire(f"{nom(c)} : refusée, {T['refuses'][c]}.", "non")
         else:
-            T["stages"][c] = {"depuis": max(FIN, maintenant[:10]), "A": a, "B": b}
-            dire(f"{nom(c)} : passe la vérification, commence son stage.", "oui")
+            A.add(c)
 
     # 4 et 5 : juger les stages sur les jours jamais vus
     for c, s in list(T["stages"].items()):
@@ -238,6 +239,11 @@ def main():
                 T["refuses"][c] = "n'a pas battu la championne en direct"
                 dire(f"{nom(c)} : stage raté.", "non")
             del T["stages"][c]
+    for c in sorted(A, key=T["banque"].get, reverse=True)[:max(0, STAGES - len(T["stages"]))]:
+        A.remove(c)
+        T["stages"][c] = {"depuis": max(FIN, maintenant[:10]), "A": noter(D, c, A0, B0), "B": noter(D, c, B0, FIN), "jours": 0, "ordres": 0, "direct": 0.0, "direct_championne": 0.0}
+        dire(f"{nom(c)} : a passé la vérification, commence son stage.", "oui")
+    T["attente"] = sorted(A, key=T["banque"].get, reverse=True)
     T["passages"] += 1
     n, ans = len(T["banque"]), len(rg[(jg >= B0) & (jg < FIN)]) / 365
     champ = {"A": noter(D, T["championne"], A0, B0), "B": noter(D, T["championne"], B0, FIN)}
@@ -245,7 +251,10 @@ def main():
     ref = {}
     for v in T["refuses"].values():
         ref[v] = ref.get(v, 0) + 1
-    dire(f"{len(neufs)} règles essayées, {n} dans la banque, {len(T['stages'])} en stage.")
+    if neufs:
+        dire(f"{len(neufs)} règles essayées, {n} dans la banque, {len(T['stages'])} en stage.")
+    elif not any("toutes essayées" in x[2] for x in T["journal"]):
+        dire(f"Les {n} règles sont toutes essayées. L'atelier suit maintenant les {len(T['stages'])} stagiaires, {len(A)} bonnes règles attendent leur tour.")
     T |= {"maj": maintenant, "cloture": str(D["j"][-1 if D["fini"] else -2]), "essais": n, "possibles": len(tous), "chance": round((2 * math.log(max(n, 2)) / ans) ** .5, 2), "garder": garder,
           "champion": {"nom": nom(T["championne"]), **champ, "poids": [round(100 * float(x)) for x in W[-1 if D["fini"] else -2]]},
           "noms": {c: nom(c) for c in T["stages"]}, "raisons": ref,
